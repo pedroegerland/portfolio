@@ -329,10 +329,11 @@ window.PORTFOLIO = {
       live: 'https://radar.pedroegerland.com/preview',
       repo: 'https://github.com/pedroegerland/microtrade',
       repoPrivate: true,
-      tags: ['Go 1.27', 'net/http', 'Binance public API', 'DynamoDB', 'SQLite (pure Go)', 'AWS Lambda', 'EventBridge Scheduler', 'CloudFront', 'AWS CDK (Go)', 'React 18', 'TypeScript', 'Tailwind', 'TanStack Query', 'Lightweight Charts'],
+      tags: ['Go 1.27', 'net/http', 'Binance public API', 'DynamoDB', 'SQLite (pure Go)', 'AWS Lambda', 'EventBridge Scheduler', 'CloudFront', 'AWS CDK (Go)', 'React 18', 'TypeScript', 'Tailwind', 'TanStack Query', 'Lightweight Charts', 'TradingView Advanced Chart', 'Binance WebSocket'],
       shots: [
         { src: 'assets/projects/mt_visao_geral.jpg', alt: { pt: 'Visão geral do mercado: BTC e ETH, Índice de Medo e Ganância, ranking por volume, ganhadores, perdedores e maior pontuação técnica', en: 'Market overview: BTC and ETH, Fear & Greed index, volume ranking, gainers, losers and highest technical score' } },
         { src: 'assets/projects/mt_par_1h.jpg', alt: { pt: 'Par BTC/USDT em 1 h: velas com EMA 9/21/50, Bollinger, RSI e MACD, e a explicação do padrão em português', en: 'BTC/USDT on 1 h: candles with EMA 9/21/50, Bollinger, RSI and MACD, and the pattern explained in Portuguese' } },
+        { src: 'assets/projects/mt_par_tradingview.jpg', alt: { pt: 'Par BTC/USDT com o gráfico avançado da TradingView embutido e preço ao vivo pelo WebSocket da Binance', en: 'BTC/USDT with the embedded TradingView Advanced Chart and live price from the Binance WebSocket' } },
         { src: 'assets/projects/mt_pares.jpg', alt: { pt: 'Tabela de pares em USDT com sparkline, faixa de 24h, pontuação e tendência', en: 'USDT pairs table with sparkline, 24h range, score and trend' } },
         { src: 'assets/projects/mt_ranking.jpg', alt: { pt: 'Ranking por pontuação técnica com motivos e o acerto medido da faixa no backtest', en: 'Ranking by technical score with reasons and the measured hit rate of the score band in the backtest' } },
         { src: 'assets/projects/mt_alertas.jpg', alt: { pt: 'Alertas: mudanças de faixa de pontuação e de padrão nas Bandas de Bollinger dos favoritos, com notificação no celular', en: 'Alerts: score-band and Bollinger-pattern changes in the favorites, with phone notifications' } },
@@ -344,8 +345,8 @@ window.PORTFOLIO = {
         { src: 'assets/projects/mt_preview_marca.jpg', alt: { pt: 'Prévia para o configurador do ServiceDeck com a marca do cliente', en: 'ServiceDeck configurator preview in the customer\'s brand' } },
       ],
       desc: {
-        pt: 'Painel white-label de análise técnica de criptoativos (pares spot em USDT da Binance), vendido pelo ServiceDeck: explica em português o padrão de cada par em 15 min, 30 min, 1 h, 1 dia, 1 semana e 1 ano, dá uma pontuação técnica de 0 a 100 com os motivos, procura padrões parecidos com as últimas 2 horas e mostra a taxa de acerto real das próprias regras. É educacional: não envia ordens, não pede chaves de corretora e não promete resultado.',
-        en: 'White-label crypto technical-analysis panel (Binance spot USDT pairs), sold through the ServiceDeck: it explains each pair\'s pattern on 15 min, 30 min, 1 h, 1 day, 1 week and 1 year in plain Portuguese, gives a 0–100 technical score with its reasons, finds patterns similar to the last 2 hours and shows the real hit rate of its own rules. Educational by design: no orders, no exchange keys and no promised returns.',
+        pt: 'Painel white-label de análise técnica de criptoativos (pares spot em USDT da Binance), vendido pelo ServiceDeck: explica em português o padrão de cada par em 15 min, 30 min, 1 h, 1 dia, 1 semana e 1 ano, dá uma pontuação técnica de 0 a 100 com os motivos, mostra preço e vela atuais ao vivo (WebSocket da Binance) com o gráfico avançado da TradingView, procura padrões parecidos com as últimas 2 horas e mostra a taxa de acerto real das próprias regras. É educacional: não envia ordens, não pede chaves de corretora e não promete resultado.',
+        en: 'White-label crypto technical-analysis panel (Binance spot USDT pairs), sold through the ServiceDeck: it explains each pair\'s pattern on 15 min, 30 min, 1 h, 1 day, 1 week and 1 year in plain Portuguese, gives a 0–100 technical score with its reasons, streams the live price and candle (Binance WebSocket) next to the TradingView Advanced Chart, finds patterns similar to the last 2 hours and shows the real hit rate of its own rules. Educational by design: no orders, no exchange keys and no promised returns.',
       },
       points: {
         pt: [
