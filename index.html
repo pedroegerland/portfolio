@@ -197,7 +197,13 @@
 
     <div class="lightbox" id="lightbox" hidden>
       <button type="button" class="lightbox__close" aria-label="Fechar" data-i18n-aria="aria.close">×</button>
-      <img alt="" />
+      <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Foto anterior" data-i18n-aria="aria.prev">‹</button>
+      <figure class="lightbox__figure">
+        <img alt="" />
+        <figcaption class="lightbox__caption"></figcaption>
+      </figure>
+      <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Próxima foto" data-i18n-aria="aria.next">›</button>
+      <span class="lightbox__count" aria-live="polite"></span>
     </div>
 
     <script src="data.js"></script>
