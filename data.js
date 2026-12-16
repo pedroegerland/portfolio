@@ -392,36 +392,6 @@ window.PORTFOLIO = {
       },
     },
     {
-      id: 'aegiskids',
-      name: 'AegisKids',
-      status: 'wip',
-      repo: 'https://github.com/pedroegerland/aegiskids',
-      repoPrivate: true,
-      tags: ['Go 1.27', 'chi', 'AWS Lambda', 'DynamoDB single-table', 'Cognito', 'API Gateway WebSocket', 'AWS CDK (Go)', 'React Native', 'Expo', 'TypeScript', 'Kotlin', 'Swift', 'pnpm workspaces'],
-      shots: [
-        { src: 'assets/projects/wmk_api_flow.jpg', fit: 'contain', alt: { pt: 'API real rodando local com DynamoDB Local: família, pareamento, dispositivo, localização, tempo de tela e bloqueio', en: 'Real API running locally on DynamoDB Local: family, pairing, device, location, screen time and block' } },
-        { src: 'assets/projects/wmk_tests.jpg', fit: 'contain', alt: { pt: 'Saída real dos testes Go do backend e estrutura do monorepo', en: 'Real Go backend test output and monorepo layout' } },
-      ],
-      desc: {
-        pt: 'AegisKids: plataforma de controle parental em que pais acompanham localização, uso de apps e tempo de tela, aprovam instalações, bloqueiam o aparelho remotamente e pedem uma captura de tela com consentimento da criança.',
-        en: 'AegisKids: parental-control platform where parents follow location, app usage and screen time, approve installs, lock the device remotely and request a screenshot with the child’s consent.',
-      },
-      points: {
-        pt: [
-          'Monorepo pnpm com apps React Native separados para pais e filhos, pacotes compartilhados de tipos e cliente HTTP.',
-          'Backend Go hexagonal (domain → app → infra/transport) rodando em Lambda + API Gateway, DynamoDB single-table com GSI e testes de domínio/casos de uso com fakes.',
-          'Módulos nativos: Kotlin (Device Admin, Accessibility, UsageStats, MediaProjection) e Swift (Family Controls, DeviceActivityMonitor).',
-          'Canal realtime por API Gateway WebSocket (sem FCM/Firebase: o app do filho mantém o socket pelo foreground service) e infra com AWS CDK em Go (auth, dados, realtime, API). Sem UI capturável ainda — as imagens mostram a API respondendo de verdade sobre DynamoDB Local e a suíte de testes.',
-        ],
-        en: [
-          'pnpm monorepo with separate React Native apps for parents and children plus shared type and HTTP client packages.',
-          'Hexagonal Go backend (domain → app → infra/transport) on Lambda + API Gateway, DynamoDB single-table with a GSI, and domain/use-case tests with fakes.',
-          'Native modules: Kotlin (Device Admin, Accessibility, UsageStats, MediaProjection) and Swift (Family Controls, DeviceActivityMonitor).',
-          'Realtime channel over API Gateway WebSocket (no FCM/Firebase: the child app holds the socket from its foreground service) and infrastructure with AWS CDK in Go (auth, data, realtime, API). No capturable UI yet — the images show the API answering for real on DynamoDB Local and the test suite.',
-        ],
-      },
-    },
-    {
       id: 'wager-core',
       name: { pt: 'Wager Core', en: 'Wager Core' },
       status: 'done',
