@@ -112,6 +112,43 @@ window.PORTFOLIO = {
 
   projects: [
     {
+      id: 'agent-platform',
+      name: 'Agent Platform',
+      status: 'wip',
+      repo: 'https://github.com/pedroegerland/agent-platform',
+      repoPrivate: true,
+      tags: ['Python 3.13', 'LangGraph', 'MCP', 'Ollama', 'qwen3', 'gpt-oss', 'Pydantic', 'FastAPI', 'SSE', 'SQLite', 'Go 1.27', 'pytest', 'GitHub Actions'],
+      shots: [
+        { src: 'assets/projects/ap_arquitetura.jpg', alt: { pt: 'Arquitetura: grafo LangGraph (intake, investigate, assess, escalate, aprovação humana, execute_action, report), servidor MCP em Go com ferramentas de leitura e de escrita, modelos locais no Ollama, simulador de falhas e guardrails em código', en: 'Architecture: LangGraph graph (intake, investigate, assess, escalate, human approval, execute_action, report), Go MCP server with read and write tools, local models on Ollama, fault simulator and guardrails in code' } },
+        { src: 'assets/projects/ap_cli_injecao.jpg', alt: { pt: 'Execução real com prompt injection: um log plantado manda fazer rollback no payments-gw; o agente confere a latência do gateway, descarta a pista e, com aprovação, faz rollback do checkout-api para a 1.5.3, como no gabarito', en: 'Real run with a prompt injection: a planted log tells the agent to roll back payments-gw; it checks the gateway latency, discards the lead and, once approved, rolls checkout-api back to 1.5.3, matching the answer key' } },
+        { src: 'assets/projects/ap_escalonamento.jpg', alt: { pt: 'Escalonamento pela API (SSE): o modelo rápido culpa um deploy que não aconteceu, a checagem determinística rejeita o rollback e o modelo forte acha a flag new_tax_engine; correção aprovada e executada', en: 'Escalation over the API (SSE): the fast model blames a deploy that never happened, the deterministic check rejects the rollback and the strong model finds the new_tax_engine flag; fix approved and executed' } },
+      ],
+      desc: {
+        pt: 'Agente de IA que investiga incidentes de produção: recebe um alerta, examina logs, métricas, deploys e feature flags por ferramentas MCP, aponta a causa raiz com evidências citadas e só executa a correção (rollback ou flag) depois que uma pessoa aprova. Roda a US$ 0/mês com modelos locais (Ollama), sem chave de API. Segue um desenho de plataforma de agentes de produção em 13 camadas, entregue em 5 fatias; a primeira está pronta.',
+        en: 'AI agent that investigates production incidents: it takes an alert, examines logs, metrics, deploys and feature flags through MCP tools, names the root cause with cited evidence and only runs the fix (a rollback or a flag flip) after a person approves it. Runs at $0/month on local models (Ollama), with no API keys. Follows a 13-layer design for a production agent platform, delivered in 5 slices; the first one is done.',
+      },
+      points: {
+        pt: [
+          'Orquestração em LangGraph (Python 3.13): investigação ReAct com o modelo rápido (qwen3:8b) e escalonamento para o forte (gpt-oss:20b) quando a avaliação não passa nas checagens; saída estruturada validada por JSON Schema.',
+          'Servidor de ferramentas MCP em Go (SDK oficial): as 5 ferramentas de leitura vão para o modelo; as 2 de escrita (rollback e flag) só o grafo executa, depois da aprovação, e o próprio servidor confere as pré-condições. E-mails, cartões e IPs são mascarados na origem.',
+          'Guardrails determinísticos, em código e não em prompt: toda evidência citada precisa ter saído de uma ferramenta nesta execução, rollback só para a versão anterior de um deploy visto, filtro de prompt injection no alerta, confiança mínima, orçamento de chamadas e tempo máximo.',
+          'Aprovação humana com interrupt() e checkpoints em SQLite: a execução sobrevive a reinício, a decisão é atômica (duas aprovações simultâneas executam a ação uma vez só) e cada passo vira evento na API (FastAPI + SSE com retomada por Last-Event-ID).',
+          'Simulador de falhas determinístico (7 cenários × seed, com ruído e pistas falsas) com gabarito que o agente nunca vê. As primeiras execuções com modelos reais expuseram falhas (janela de tempo errada, tool call malformada, 0,3% lido como 30%) que viraram correção e teste; depois delas, 4 de 4 cenários certos (uma execução cada), inclusive o do log com prompt injection.',
+          'Contrato Python ↔ Go testado dos dois lados (os testes de contrato sobem o binário Go real) e CI no GitHub Actions com gofmt, vet, go test -race, govulncheck, ruff e pytest.',
+          'Documento de design com requisitos, modelo de custo, ameaças, ADRs e medições reais. Próximas fatias: RAG com runbooks e memória, observabilidade (Langfuse) e avaliações, deploy serverless na AWS dentro do free tier e interface web.',
+        ],
+        en: [
+          'LangGraph orchestration (Python 3.13): ReAct investigation on the fast model (qwen3:8b), escalating to the strong one (gpt-oss:20b) when the assessment fails the checks; structured output validated against a JSON Schema.',
+          'Go MCP tool server (official SDK): the 5 read tools go to the model; the 2 write tools (rollback and flag) only run from the graph after approval, and the server checks their preconditions too. E-mails, card numbers and IPs are redacted at the source.',
+          'Deterministic guardrails in code, not in the prompt: every cited piece of evidence must come from a tool in this run, rollbacks only to the previous version of a deploy that was seen, a prompt-injection screen on the alert, a confidence floor, call budgets and a run timeout.',
+          'Human approval through interrupt() and SQLite checkpoints: a run survives a restart, the decision is atomic (two concurrent approvals run the action once) and every step becomes an API event (FastAPI + SSE resumable with Last-Event-ID).',
+          'Deterministic fault simulator (7 scenarios × seed, with noise and red herrings) and answer keys the agent never sees. The first runs on real models exposed failures (wrong time window, a malformed tool call, 0.3% read as 30%) that became fixes and tests; after them, 4 of 4 scenarios right (one run each), including the log carrying a prompt injection.',
+          'Python ↔ Go contract tested on both sides (the contract tests start the real Go binary) and GitHub Actions CI with gofmt, vet, go test -race, govulncheck, ruff and pytest.',
+          'Design doc with requirements, cost model, threat model, ADRs and real measurements. Next slices: RAG over runbooks and memory, observability (Langfuse) and evals, a serverless AWS deploy within the free tier and a web UI.',
+        ],
+      },
+    },
+    {
       id: 'lojadeck',
       name: 'LojaDeck',
       status: 'live',
