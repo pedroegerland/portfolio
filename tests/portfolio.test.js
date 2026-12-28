@@ -24,7 +24,7 @@ test('every interface string exists in the three languages', () => {
 
 test('every demo is published with the site and refuses network requests', () => {
   const demos = DATA.projects.filter((p) => p.demo);
-  assert.equal(demos.length, 5);
+  assert.equal(demos.length, 6);
   demos.forEach((p) => {
     const html = fs.readFileSync(path.join(__dirname, '..', p.demo, 'index.html'), 'utf8');
     assert.match(html, /connect-src 'none'/, p.demo);

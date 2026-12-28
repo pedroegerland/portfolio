@@ -33,6 +33,7 @@ Published at **https://pedroegerland.github.io/portfolio/** through GitHub Pages
   todo no navegador, sem servidor nem AWS. O ServiceDeck usa os mesmos endereços na prévia ao vivo. Para atualizar, rode `./update-demos.sh`
   (gera a partir dos repositórios vizinhos) e faça o commit. / Product demos: the real apps over made-up data, entirely in the browser.
   ServiceDeck embeds the same addresses. Run `./update-demos.sh` and commit to refresh them.
+  O `demo/agent-platform/` é a reprodução de execuções reais gravadas na avaliação do agente. / A replay of real recorded agent runs.
 - Testes / Tests: `node --test` (rodam antes do deploy / run before the deploy).
 - Deploy automático pelo workflow [`pages.yml`](.github/workflows/pages.yml) a cada push em `main`. / Deployed automatically
   on every push to `main`.

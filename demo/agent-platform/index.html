@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="theme-color" content="#0b0e14" />
+    <meta name="description" content="Agent Platform: replay of real runs of an incident-investigation agent, entirely in the browser." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600&display=swap" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Agent Platform</title>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Agent Platform</h1>
+        <p id="tagline"></p>
+      </div>
+      <button id="lang" class="btn" type="button"></button>
+    </header>
+    <p id="notice" class="notice"></p>
+    <div class="layout">
+      <nav id="cases" class="cases"></nav>
+      <main id="stage" class="stage"></main>
+    </div>
+    <script src="./runs.js"></script>
+    <script src="./text.js"></script>
+    <script src="./player.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
