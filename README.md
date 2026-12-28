@@ -29,6 +29,10 @@ Published at **https://pedroegerland.github.io/portfolio/** through GitHub Pages
   [OQLF](https://vitrinelinguistique.oqlf.gouv.qc.ca/22593/la-redaction-et-la-communication/redaction-administrative-et-commerciale/curriculum-vitae/conseils-pour-la-redaction-du-curriculum-vitae)),
   letra de 10 pt ou mais (OQLF), carta de uma página com data e assinatura à direita em FR. `cvSkip` tira do PDF os bullets que sobram. /
   2 pages, no photo or personal data, 10 pt minimum, one-page letter; `cvSkip` keeps surplus bullets off the PDF.
+- [`demo/`](demo/) traz as demonstrações dos produtos (MealMate, AgendaDeck, LojaDeck, ImobiDeck, MicroTrade): o app real com dados inventados,
+  todo no navegador, sem servidor nem AWS. O ServiceDeck usa os mesmos endereços na prévia ao vivo. Para atualizar, rode `./update-demos.sh`
+  (gera a partir dos repositórios vizinhos) e faça o commit. / Product demos: the real apps over made-up data, entirely in the browser.
+  ServiceDeck embeds the same addresses. Run `./update-demos.sh` and commit to refresh them.
 - Testes / Tests: `node --test` (rodam antes do deploy / run before the deploy).
 - Deploy automático pelo workflow [`pages.yml`](.github/workflows/pages.yml) a cada push em `main`. / Deployed automatically
   on every push to `main`.

@@ -1,5 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 
 global.window = {};
 require('../data.js');
@@ -18,6 +20,16 @@ const cvText = (lang) => textOf(CV.build(lang).content);
 
 test('every interface string exists in the three languages', () => {
   LANGS.forEach((lang) => assert.deepEqual(Object.keys(DATA.ui[lang]).sort(), Object.keys(DATA.ui.pt).sort()));
+});
+
+test('every demo is published with the site and refuses network requests', () => {
+  const demos = DATA.projects.filter((p) => p.demo);
+  assert.equal(demos.length, 5);
+  demos.forEach((p) => {
+    const html = fs.readFileSync(path.join(__dirname, '..', p.demo, 'index.html'), 'utf8');
+    assert.match(html, /connect-src 'none'/, p.demo);
+    [...html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)].forEach(([, file]) => assert.ok(fs.existsSync(path.join(__dirname, '..', p.demo, file)), `${p.demo}${file}`));
+  });
 });
 
 test('résumé content has a French version of every bullet', () => {

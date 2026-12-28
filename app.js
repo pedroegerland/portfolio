@@ -112,6 +112,7 @@
 
       const links = el('div', { class: 'project__links' });
       if (p.live) links.append(el('a', { class: 'btn btn--primary btn--sm', href: p.live, target: '_blank', rel: 'noreferrer', text: `${t(lang, 'labels.live')} ↗` }));
+      if (p.demo) links.append(el('a', { class: 'btn btn--primary btn--sm', href: `${p.demo}?lang=${lang === 'pt' ? 'pt' : 'en'}`, target: '_blank', rel: 'noreferrer', text: `${t(lang, 'labels.demo')} ↗` }));
       if (p.repo && !p.repoPrivate) links.append(el('a', { class: 'btn btn--ghost btn--sm', href: p.repo, target: '_blank', rel: 'noreferrer', text: `${t(lang, 'labels.repo')} ↗` }));
 
       const body = el('div', { class: 'project__body' }, [
