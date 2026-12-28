@@ -774,7 +774,7 @@ window.PORTFOLIO = {
   ],
 
   education: [
-    { title: { pt: 'Tecnólogo em Análise e Desenvolvimento de Sistemas', en: 'Associate Degree in Systems Analysis and Development', fr: 'Diplôme d\'études collégiales / Tecnólogo en Analyse et Développement de Systèmes' }, school: { pt: 'Universidade Anhembi Morumbi (Laureate)', en: 'Anhembi Morumbi University (Laureate)', fr: 'Universidade Anhembi Morumbi (Laureate)' }, year: '2022' },
+    { title: { pt: 'Tecnólogo em Análise e Desenvolvimento de Sistemas', en: 'Associate Degree in Systems Analysis and Development', fr: 'Tecnólogo en Analyse et Développement de Systèmes (diplôme d\'enseignement supérieur brésilien)' }, school: { pt: 'Universidade Anhembi Morumbi (Laureate)', en: 'Anhembi Morumbi University (Laureate)', fr: 'Universidade Anhembi Morumbi (Laureate)' }, year: '2022' },
     { cv: false, title: { pt: 'Programação para Unreal Engine 4', en: 'Game Programming for Unreal Engine 4', fr: 'Programmation de jeux pour Unreal Engine 4' }, school: { pt: 'Axis — Escola de Arte e Efeitos Visuais', en: 'Axis — School of Art and Visual Effects', fr: 'Axis — École d\'art et d\'effets visuels' }, year: '2018' },
     { cv: false, title: { pt: 'Personagem 3D', en: '3D Character', fr: 'Personnage 3D' }, school: { pt: 'Axis — Escola de Arte e Efeitos Visuais', en: 'Axis — School of Art and Visual Effects', fr: 'Axis — École d\'art et d\'effets visuels' }, year: '2019' },
   ],
