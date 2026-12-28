@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0e14" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Cover letter · Pedro Egerland</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav__inner">
+        <a href="./" class="brand" aria-label="Voltar ao portfólio">
+          <span class="brand__mark">PE</span>
+          <span class="brand__name">Pedro Egerland</span>
+        </a>
+        <a href="./" class="btn btn--ghost btn--sm">← Portfólio</a>
+      </div>
+    </header>
+
+    <main class="section container letter">
+      <div class="section__head">
+        <p class="eyebrow mono">Cover letter</p>
+        <h1 class="letter__title">Gerar cover letter</h1>
+        <p class="section__sub">
+          Cole o nome da empresa na primeira linha e a descrição da vaga embaixo. A carta sai em português,
+          inglês canadense e francês canadense, só com fatos do seu currículo. O texto não sai deste navegador.
+        </p>
+      </div>
+
+      <form id="letter-form" class="letter__form">
+        <label for="posting">Empresa e descrição da vaga</label>
+        <textarea id="posting" rows="12" required placeholder="Nome da empresa&#10;Título da vaga&#10;&#10;Descrição da vaga…"></textarea>
+        <div class="letter__fields">
+          <div>
+            <label for="company">Empresa (detectada, pode corrigir)</label>
+            <input id="company" type="text" required autocomplete="off" />
+          </div>
+          <div>
+            <label for="role">Vaga (detectada, pode corrigir)</label>
+            <input id="role" type="text" autocomplete="off" />
+          </div>
+          <div>
+            <label for="source">Onde você viu a vaga (opcional)</label>
+            <input id="source" type="text" autocomplete="off" placeholder="LinkedIn" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn--primary">Gerar cover letter</button>
+      </form>
+
+      <section id="letter-result" class="letter__result" aria-live="polite" hidden>
+        <p id="letter-terms" class="letter__note"></p>
+        <p id="letter-gaps" class="letter__note letter__note--gap"></p>
+        <p class="letter__note">
+          Antes de enviar, acrescente uma ou duas frases suas sobre por que esta empresa. No Canadá e no Brasil, carta genérica perde pontos.
+        </p>
+        <div class="lang" role="group" aria-label="Idioma da carta">
+          <button type="button" data-letter="pt" aria-pressed="true">PT-BR</button>
+          <button type="button" data-letter="en" aria-pressed="false">EN-CA</button>
+          <button type="button" data-letter="fr" aria-pressed="false">FR-CA</button>
+        </div>
+        <textarea id="letter-text" rows="26" aria-label="Texto da carta (editável)"></textarea>
+        <div class="hero__actions">
+          <button type="button" id="letter-pdf" class="btn btn--primary">Baixar carta (PDF) ↓</button>
+          <button type="button" id="application-pdf" class="btn btn--ghost">Baixar carta + currículo (PDF) ↓</button>
+          <button type="button" id="letter-copy" class="btn btn--ghost">Copiar texto</button>
+        </div>
+        <p id="letter-status" class="letter__note" role="status"></p>
+      </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="cv.js"></script>
+    <script src="letter.js"></script>
+    <script src="letter-page.js"></script>
+  </body>
+</html>

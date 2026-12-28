@@ -1,4 +1,4 @@
-/* Bilingual content. Every text field is { pt, en }. Any entry may carry `cv: 'brief'` (one line in the PDF) or `cv: false` (site only); the site always shows everything. */
+/* Site and résumé content. Every text field is { pt, en }. Fields may also carry `fr`; a missing `fr` falls back to `en` (project bullets and captions). `cvSkip` lists the bullets (0-based) the PDF leaves out. Any entry may carry `cv: 'brief'` (one line in the PDF) or `cv: false` (site only); the site always shows everything. */
 window.PORTFOLIO = {
   ui: {
     pt: {
@@ -10,10 +10,9 @@ window.PORTFOLIO = {
       'hero.cta': 'Ver projetos',
       'impact.eyebrow': 'Impacto selecionado', 'impact.title': 'Resultados que carrego de projeto em projeto',
       'hero.cv': 'Baixar currículo (PDF)', 'cv.generating': 'Gerando PDF…', 'cv.error': 'Não foi possível gerar o PDF. Verifique a conexão e tente de novo.',
-      'cv.filename': 'Pedro_Egerland_Curriculo_PT.pdf',
+      'cv.filename': 'Pedro_Egerland_Curriculo_PT.pdf', 'cv.docTitle': 'Currículo', 'cv.portfolio': 'Portfólio',
       'cv.summary': 'Resumo', 'cv.impact': 'Impacto selecionado', 'cv.experience': 'Experiência profissional', 'cv.education': 'Formação',
       'cv.languages': 'Idiomas', 'cv.earlier': 'Experiência anterior', 'cv.skills': 'Competências', 'cv.links': 'Links', 'cv.stack': 'Stack',
-      'cv.footer': 'Gerado a partir de pedroegerland.github.io/portfolio em',
       'aria.sections': 'Seções', 'aria.language': 'Idioma / Language', 'aria.close': 'Fechar', 'aria.prev': 'Foto anterior', 'aria.next': 'Próxima foto', 'aria.gallery': 'Fotos do projeto (use as setas ← →)',
       'meta.description': 'Pedro Egerland — Senior Software Engineer · Backend · Go, Node.js, TypeScript, AWS · Fintech. Crédito, pagamentos, KYC e integrações bancárias. Remoto ou híbrido em São Paulo, inglês avançado.',
       'meta.ogTitle': 'Pedro Egerland · Senior Software Engineer · Backend · Go, Node.js, TypeScript, AWS · Fintech',
@@ -46,10 +45,9 @@ window.PORTFOLIO = {
       'hero.cta': 'See projects',
       'impact.eyebrow': 'Selected impact', 'impact.title': 'Results that travel from project to project',
       'hero.cv': 'Download résumé (PDF)', 'cv.generating': 'Generating PDF…', 'cv.error': 'Could not generate the PDF. Check your connection and try again.',
-      'cv.filename': 'Pedro_Egerland_Resume_EN.pdf',
+      'cv.filename': 'Pedro_Egerland_Resume_EN.pdf', 'cv.docTitle': 'Résumé', 'cv.portfolio': 'Portfolio',
       'cv.summary': 'Summary', 'cv.impact': 'Selected impact', 'cv.experience': 'Professional experience', 'cv.education': 'Education',
       'cv.languages': 'Languages', 'cv.earlier': 'Earlier experience', 'cv.skills': 'Skills', 'cv.links': 'Links', 'cv.stack': 'Stack',
-      'cv.footer': 'Generated from pedroegerland.github.io/portfolio on',
       'aria.sections': 'Sections', 'aria.language': 'Language / Idioma', 'aria.close': 'Close', 'aria.prev': 'Previous photo', 'aria.next': 'Next photo', 'aria.gallery': 'Project photos (use the ← → keys)',
       'meta.description': 'Pedro Egerland — Senior Software Engineer · Backend · Go, Node.js, TypeScript, AWS · Fintech. Credit, payments, KYC and banking integrations. Remote from Brazil (UTC-3), open to relocation to Canada.',
       'meta.ogTitle': 'Pedro Egerland · Senior Software Engineer · Backend · Go, Node.js, TypeScript, AWS · Fintech',
@@ -73,41 +71,130 @@ window.PORTFOLIO = {
       'labels.status.live': 'in production', 'labels.status.wip': 'in progress', 'labels.status.done': 'completed', 'labels.status.discontinued': 'discontinued',
       'labels.current': 'present', 'labels.stack': 'Stack',
     },
+    fr: {
+      'skip': 'Aller aux projets',
+      'nav.projects': 'Projets',
+      'nav.experience': 'Expérience',
+      'nav.skills': 'Compétences',
+      'nav.contact': 'Contact',
+      'hero.eyebrow': 'Développeur logiciel senior · Backend · Go, Node.js, TypeScript, AWS · Fintech',
+      'hero.meta': 'Jundiaí, Brésil · Télétravail, UTC-3 · heures d\'affaires du Canada · ouvert à une relocalisation au Canada',
+      'hero.lead': 'Des backends évolutifs en Go et Node.js sur AWS, Kubernetes et des courtiers de messages pour des produits de crédit, de paiement et bancaires — menés jusqu\'à l\'écran en React quand la fonctionnalité le demande.',
+      'hero.cta': 'Voir les projets',
+      'impact.eyebrow': 'Réalisations clés',
+      'impact.title': 'Des résultats qui me suivent de projet en projet',
+      'hero.cv': 'Télécharger le CV (PDF)',
+      'cv.generating': 'Création du PDF…',
+      'cv.error': 'Impossible de créer le PDF. Vérifiez la connexion et réessayez.',
+      'cv.filename': 'Pedro_Egerland_CV_FR.pdf',
+      'cv.docTitle': 'CV',
+      'cv.summary': 'Profil',
+      'cv.impact': 'Réalisations clés',
+      'cv.experience': 'Expérience professionnelle',
+      'cv.education': 'Formation',
+      'cv.languages': 'Langues',
+      'cv.earlier': 'Expériences antérieures',
+      'cv.skills': 'Compétences techniques',
+      'cv.links': 'Liens',
+      'cv.stack': 'Technologies',
+      'cv.portfolio': 'Portfolio',
+      'aria.sections': 'Sections',
+      'aria.language': 'Langue / Language',
+      'aria.close': 'Fermer',
+      'aria.prev': 'Photo précédente',
+      'aria.next': 'Photo suivante',
+      'aria.gallery': 'Photos du projet (utilisez les touches ← →)',
+      'meta.description': 'Pedro Egerland — Développeur logiciel senior · Backend · Go, Node.js, TypeScript, AWS · Fintech. Crédit, paiements, KYC et intégrations bancaires. En télétravail depuis le Brésil (UTC-3), ouvert à une relocalisation au Canada.',
+      'meta.ogTitle': 'Pedro Egerland · Développeur logiciel senior · Backend · Go, Node.js, TypeScript, AWS · Fintech',
+      'stats.years': '7+ ans',
+      'stats.yearsLabel': 'en technologie',
+      'stats.go': '5+ ans',
+      'stats.goLabel': 'de Go en production',
+      'stats.domains': 'Fintech',
+      'stats.domainsLabel': 'crédit, paiements, services bancaires',
+      'stats.goal': 'Principal',
+      'stats.goalLabel': 'Engineer, la prochaine étape',
+      'about.eyebrow': 'À propos',
+      'about.title': 'Du jeu indépendant aux systèmes bancaires',
+      'about.p1': 'J\'ai commencé dans les jeux (Unity, Unreal Engine et rigging 3D), je suis passé par l\'assurance qualité, puis au développement logiciel en 2021. Depuis : fintech et produits financiers — intégrations bancaires et paiements instantanés Pix, enrichissement de données clients, analyse de crédit et de risque, gestion de placements par API.',
+      'about.p2': 'J\'aime refondre des systèmes hérités complexes, mener des migrations critiques sans interruption de service, écrire une documentation que les gens lisent vraiment et garder ce que l\'équipe construit aligné sur les besoins des clients. Mes projets personnels sont le laboratoire où je teste des stacks complètes, de la base de données au pixel.',
+      'projects.eyebrow': 'Projets',
+      'projects.title': 'Ce que j\'ai construit de bout en bout',
+      'projects.sub': 'De vraies applications, exécutées localement au moment des captures. Chaque fiche présente la stack, les décisions d\'architecture et l\'état actuel. Les détails techniques sont en anglais.',
+      'experience.eyebrow': 'Expérience',
+      'experience.title': 'Parcours professionnel',
+      'skills.eyebrow': 'Compétences',
+      'skills.title': 'Stack et outils',
+      'education.eyebrow': 'Formation',
+      'education.title': 'Études',
+      'languages.eyebrow': 'Langues',
+      'languages.title': 'Langues',
+      'goals.eyebrow': 'Objectifs',
+      'contact.eyebrow': 'Contact',
+      'contact.title': 'Discutons',
+      'contact.sub': 'Ouvert aux postes senior/principal en backend et plateformes pour des produits financiers — en télétravail depuis le Brésil (UTC-3, chevauchant les heures d\'affaires du Canada) ou avec relocalisation au Canada.',
+      'footer.built': 'HTML, CSS et JS purs · hébergé sur GitHub Pages',
+      'labels.live': 'Site en ligne',
+      'labels.repo': 'Dépôt',
+      'labels.private': 'code privé · disponible sur demande',
+      'labels.status.live': 'en production',
+      'labels.status.wip': 'en cours',
+      'labels.status.done': 'terminé',
+      'labels.status.discontinued': 'abandonné',
+      'labels.current': 'présent',
+      'labels.stack': 'Stack',
+    },
   },
 
-  /* Identity used by the generated résumé (cv.js). The phone is per language: PT postings expect it, NA ones do not. */
+  /* Identity used by the generated résumé and cover letter (cv.js). An empty phone is left out of the header. */
   profile: {
     name: 'Pedro Egerland',
-    title: { pt: 'Senior Software Engineer · Backend · Go, Node.js, TypeScript, AWS · Fintech', en: 'Senior Software Engineer · Backend · Go, Node.js, TypeScript, AWS · Fintech' },
-    location: { pt: 'Jundiaí, SP — Brasil · Remoto ou híbrido em São Paulo', en: 'Jundiaí, Brazil · Remote, UTC-3 · overlaps US/Canada business hours' },
+    title: { pt: 'Senior Software Engineer / Engenheiro de Software Sênior · Go, Node.js, TypeScript, AWS · Fintech', en: 'Senior Software Engineer · Backend · Go, Node.js, TypeScript, AWS · Fintech', fr: 'Développeur logiciel senior · Backend · Go, Node.js, TypeScript, AWS · Fintech' },
+    location: { pt: 'Jundiaí, SP - Brasil · Remoto ou híbrido em São Paulo', en: 'Jundiaí, Brazil · Remote (UTC-3, overlaps US/Canada business hours)', fr: 'Jundiaí, Brésil · Télétravail (UTC-3, chevauche les heures d\'affaires du Canada)' },
     summary: {
-      pt: 'Senior Software Engineer (backend) com mais de cinco anos em engenharia e sete em tecnologia, concentrados em fintech (crédito, pagamentos, onboarding, KYC e integrações bancárias): Go e Node.js sobre AWS, PostgreSQL, mensageria e arquitetura hexagonal. Reconhecido por refatorar sistemas legados complexos e conduzir migrações críticas sem downtime. Inglês avançado, com atuação diária em times dos EUA; remoto ou híbrido em São Paulo.',
+      pt: 'Senior Software Engineer (backend) com mais de cinco anos em engenharia e sete em tecnologia, concentrados em fintech (crédito, pagamentos, onboarding, KYC e integrações bancárias): Go e Node.js sobre AWS, PostgreSQL, microsserviços, mensageria e arquitetura hexagonal. Reconhecido por refatorar sistemas legados complexos e conduzir migrações críticas sem downtime. Inglês avançado, com atuação diária em times dos EUA; remoto ou híbrido em São Paulo.',
       en: 'Senior backend engineer with more than five years in engineering and seven in technology, concentrated in fintech (credit, payments, onboarding, KYC, banking integrations): Go and Node.js on AWS, PostgreSQL, messaging and hexagonal architecture. Known for refactoring complex legacy systems and shipping critical migrations with zero downtime. Open to remote and relocation to Canada.',
+      fr: 'Développeur backend senior avec plus de cinq ans en développement logiciel et sept ans en technologie, principalement en fintech (crédit, paiements, intégration des clients, KYC et intégrations bancaires) : Go et Node.js sur AWS, PostgreSQL, microservices, messagerie et architecture hexagonale. Reconnu pour la refonte de systèmes hérités complexes et la conduite de migrations critiques sans interruption de service. Ouvert au télétravail et à une relocalisation au Canada.',
     },
     email: 'pedro.egerland94@gmail.com',
-    phone: { pt: '+55 11 96249-6119 (WhatsApp)', en: '' },
+    phone: { pt: '+55 11 96249-6119 (WhatsApp)', en: '+55 11 96249-6119', fr: '+55 11 96249-6119' },
     site: 'pedroegerland.github.io/portfolio',
     linkedin: 'linkedin.com/in/pedroegerland',
     github: 'github.com/pedroegerland',
   },
-  /* Highlights shared by the site strip and the PDF. Numbers still to add are tracked in METRICS-TODO.md (local, gitignored). */
+  /* Real numbers for the impact lines, e.g. bureauCost: '32%'. Copy marks where each one goes as [[ by {bureauCost}]];
+     while the value is empty the whole [[...]] segment is dropped, so nothing unfinished reaches the site or the PDF. */
+  metrics: {
+    bureauCost: '', // reduction in cost per bureau query, with the unit: '32%'
+    registrationRate: '', // increase in the completed-registration rate: '12%'
+    kycWaste: '', // reduction in spend on failed KYC verifications: '20%'
+    erpDays: '', // days to integrate a new ERP on the shared layer: '5'
+  },
+  /* Highlights shared by the site strip and the PDF. */
   impact: {
     pt: [
-      'Reduzi o custo por consulta a bureaus na Cadopay orquestrando bureaus em cascata com fallback, cache e normalização.',
-      'Aumentei a taxa de cadastro completo na Cadopay ajustando a régua de tentativas da esteira de KYC por método de verificação.',
-      'Construí e mantenho conectores para mais de dez ERPs sobre uma camada base compartilhada que padroniza autenticação, mapeamento de campos e tratamento de erro.',
+      'Reduzi[[ em {bureauCost}]] o custo por consulta a bureaus na Cadopay orquestrando bureaus em cascata com fallback, cache e normalização.',
+      'Aumentei[[ em {registrationRate}]] a taxa de cadastro completo na Cadopay ajustando a régua de tentativas da esteira de KYC por método de verificação.',
+      'Construí e mantenho, na Cadopay, conectores para mais de dez ERPs sobre uma camada base compartilhada que padroniza autenticação, mapeamento de campos e tratamento de erro[[, com um ERP novo integrado em {erpDays} dias]].',
       'Promovido de júnior a pleno em quatro meses na Stefanini após reestruturar os fluxos de transações bancárias (recargas, celular e Pix).',
     ],
     en: [
-      'Cut cost per bureau query at Cadopay by orchestrating data bureaus as a fallback cascade with caching and normalization.',
-      'Raised the completed-registration rate at Cadopay by tuning the KYC retry policy per verification method.',
-      'Built and maintain connectors for 10+ ERP systems on a shared base layer that standardizes authentication, field mapping and error handling.',
+      'Cut cost per bureau query[[ by {bureauCost}]] at Cadopay by orchestrating data bureaus as a fallback cascade with caching and normalization.',
+      'Raised the completed-registration rate[[ by {registrationRate}]] at Cadopay by tuning the KYC retry policy per verification method.',
+      'Built and maintain connectors for 10+ ERP systems at Cadopay on a shared base layer that standardizes authentication, field mapping and error handling[[, with a new ERP live in {erpDays} days]].',
       'Promoted from junior to mid-level in four months at Stefanini after rebuilding banking transaction flows (top-ups, mobile, Pix).',
+    ],
+    fr: [
+      'Réduction[[ de {bureauCost}]] du coût par requête aux bureaux de données chez Cadopay, par une cascade de bureaux avec repli, cache et normalisation.',
+      'Hausse[[ de {registrationRate}]] du taux d\'inscriptions complétées chez Cadopay, en ajustant la politique de tentatives KYC par méthode de vérification.',
+      'Conception et maintien, chez Cadopay, de connecteurs pour plus de dix ERP sur une couche de base partagée qui normalise l\'authentification, la correspondance des champs et la gestion des erreurs[[, avec un nouvel ERP intégré en {erpDays} jours]].',
+      'Promotion de junior à intermédiaire en quatre mois chez Stefanini après la refonte des flux de transactions bancaires (recharges, mobile et Pix).',
     ],
   },
   months: {
     pt: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
     en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    fr: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juill.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
   },
 
   projects: [
@@ -128,6 +215,7 @@ window.PORTFOLIO = {
       desc: {
         pt: 'Agente de IA que investiga incidentes de produção: recebe um alerta, examina logs, métricas, deploys e feature flags por ferramentas MCP, aponta a causa raiz com evidências citadas e só executa a correção (rollback ou flag) depois que uma pessoa aprova. Roda a US$ 0/mês com modelos locais (Ollama), sem chave de API. Segue um desenho de plataforma de agentes de produção em 13 camadas, entregue em 5 fatias. Duas estão prontas: a primeira já roda em modo sombra na conta AWS real dos meus produtos, só lendo e sem executar nada, e a de avaliação mede o agente em 35 casos com gabarito e lê os relatórios com um juiz LLM.',
         en: 'AI agent that investigates production incidents: it takes an alert, examines logs, metrics, deploys and feature flags through MCP tools, names the root cause with cited evidence and only runs the fix (a rollback or a flag flip) after a person approves it. Runs at $0/month on local models (Ollama), with no API keys. Follows a 13-layer design for a production agent platform, delivered in 5 slices. Two are done: the first already runs in shadow mode on the real AWS account behind my products, reading only and executing nothing, and the evaluation slice measures the agent on 35 cases with answer keys and reads its reports with an LLM judge.',
+        fr: 'Agent d\'IA qui enquête sur les incidents de production : il reçoit une alerte, examine journaux, métriques, déploiements et feature flags au moyen d\'outils MCP, nomme la cause première avec preuves citées et n\'exécute la correction (rollback ou flag) qu\'après l\'approbation d\'une personne. Fonctionne à 0 $ par mois sur des modèles locaux (Ollama), sans clé d\'API. Suit une conception en 13 couches pour une plateforme d\'agents de production, livrée en 5 tranches. Deux sont terminées : la première tourne déjà en mode fantôme sur le vrai compte AWS de mes produits, en lecture seule et sans rien exécuter, et la tranche d\'évaluation mesure l\'agent sur 35 cas avec corrigé et fait lire ses rapports par un juge LLM.',
       },
       points: {
         pt: [
@@ -176,6 +264,7 @@ window.PORTFOLIO = {
       desc: {
         pt: 'Loja online white-label vendida pelo ServiceDeck, nascida do catálogo de um ateliê: cada lojista tem catálogo com busca, carrinho e pedido com Pix copia-e-cola na própria chave (sem tarifa nem gateway) e mensagem pronta no WhatsApp, além de um painel para pedidos, produtos, fotos, cupons e frete. 0% de comissão por venda.',
         en: 'White-label online store sold through the ServiceDeck, grown out of a sewing studio\'s catalog: each merchant gets a searchable catalog, cart and checkout with a Pix copy-and-paste code on their own key (no fee, no gateway) plus a ready WhatsApp message, and a panel for orders, products, photos, coupons and shipping. 0% commission per sale.',
+        fr: 'Boutique en ligne en marque blanche vendue par ServiceDeck, née du catalogue d\'un atelier de couture : chaque marchand dispose d\'un catalogue avec recherche, d\'un panier et d\'un paiement par code Pix à copier-coller sur sa propre clé (sans frais ni passerelle), d\'un message WhatsApp prêt à envoyer et d\'un panneau pour les commandes, produits, photos, coupons et livraisons. 0 % de commission par vente.',
       },
       points: {
         pt: [
@@ -221,6 +310,7 @@ window.PORTFOLIO = {
       desc: {
         pt: 'Portal imobiliário white-label para venda e aluguel, vendido pelo ServiceDeck: cada imobiliária tem o seu site com busca e mapa, ficha com SEO, captação de leads com pedido de visita e um painel do corretor com funil, fotos e o feed de anúncios para ZAP, VivaReal e OLX. Evoluiu do site de um cliente só (SAM, Cognito, 17 Lambdas) para a plataforma multi-instância da casa.',
         en: 'White-label real-estate portal for sales and rentals, sold through the ServiceDeck: each agency gets its own site with search and map, SEO-ready listing pages, lead capture with visit requests and a broker panel with a funnel, photos and the listings feed for ZAP, VivaReal and OLX. It evolved from a single-client site (SAM, Cognito, 17 Lambdas) into the house multi-instance platform.',
+        fr: 'Portail immobilier en marque blanche pour la vente et la location, vendu par ServiceDeck : chaque agence a son propre site avec recherche et carte, des fiches optimisées pour le SEO, la capture de prospects avec demandes de visite et un panneau du courtier avec entonnoir, photos et flux d\'annonces pour ZAP, VivaReal et OLX. Il est passé d\'un site pour un seul client (SAM, Cognito, 17 Lambdas) à la plateforme multi-instance maison.',
       },
       points: {
         pt: [
@@ -281,6 +371,7 @@ window.PORTFOLIO = {
       desc: {
         pt: 'Gestão de cantinas escolares vendida como SaaS whitelabel (CantinaPay): cardápio, comanda por aluno, crédito dos responsáveis, pedidos antecipados e controle parental (limite diário, bloqueios, alergias). Cada escola recebe marca, plano e add-ons do contrato e roda num deploy multi-instância serverless que cabe no free tier da AWS.',
         en: 'School-cafeteria management sold as a white-label SaaS (CantinaPay): menu, per-student tab, guardian top-ups, pre-orders and parental controls (daily limit, blocked items, allergies). Each school gets the brand, plan and add-ons of its contract and runs on a multi-instance serverless deployment that fits the AWS free tier.',
+        fr: 'Gestion de cafétérias scolaires vendue comme SaaS en marque blanche (CantinaPay) : menu, compte par élève, recharges par les parents, précommandes et contrôle parental (limite quotidienne, articles bloqués, allergies). Chaque école reçoit la marque, le forfait et les options de son contrat et fonctionne sur un déploiement serverless multi-instance qui respecte l\'offre gratuite d\'AWS.',
       },
       points: {
         pt: [
@@ -347,6 +438,7 @@ window.PORTFOLIO = {
       desc: {
         pt: 'Agendamento online white-label para clínicas, barbearias, estúdios e consultorias, vendido pelo ServiceDeck: agenda por profissional ou sala, página pública em que o cliente marca, remarca e cancela sozinho, confirmação e lembrete por e-mail e nenhum horário duplicado, mesmo com várias Lambdas atendendo ao mesmo tempo. Cada negócio recebe marca, plano e número de agendas do contrato e roda num deploy multi-instância que cabe no free tier da AWS.',
         en: 'White-label online scheduling for clinics, barbershops, studios and consultancies, sold through the ServiceDeck: an agenda per professional or room, a public page where customers book, reschedule and cancel on their own, e-mail confirmations and reminders, and never a double booking, even with several Lambdas serving at once. Each business gets the brand, plan and number of agendas of its contract and runs on a multi-instance deployment that fits the AWS free tier.',
+        fr: 'Prise de rendez-vous en ligne en marque blanche pour cliniques, barbiers, studios et cabinets-conseils, vendue par ServiceDeck : un agenda par professionnel ou par salle, une page publique où le client réserve, déplace et annule lui-même, des confirmations et rappels par courriel, et jamais de double réservation, même avec plusieurs Lambdas en parallèle. Chaque entreprise reçoit la marque, le forfait et le nombre d\'agendas de son contrat, sur un déploiement multi-instance qui respecte l\'offre gratuite d\'AWS.',
       },
       points: {
         pt: [
@@ -404,6 +496,7 @@ window.PORTFOLIO = {
       desc: {
         pt: 'Painel white-label de análise técnica de criptoativos (pares spot em USDT da Binance), vendido pelo ServiceDeck: explica em português o padrão de cada par em 15 min, 30 min, 1 h, 1 dia, 1 semana e 1 ano, dá uma pontuação técnica de 0 a 100 com os motivos, mostra preço e vela atuais ao vivo (WebSocket da Binance) com o gráfico avançado da TradingView, procura padrões parecidos com as últimas 2 horas e mostra a taxa de acerto real das próprias regras. Na instância de uso pessoal tem um laboratório de 30 min que indica compra, venda ou indecisão a partir do histórico de 1 minuto, sempre ao lado do quanto essa leitura acertou fora da amostra. Não envia ordens, não pede chaves de corretora e não promete resultado.',
         en: 'White-label crypto technical-analysis panel (Binance spot USDT pairs), sold through the ServiceDeck: it explains each pair\'s pattern on 15 min, 30 min, 1 h, 1 day, 1 week and 1 year in plain Portuguese, gives a 0–100 technical score with its reasons, streams the live price and candle (Binance WebSocket) next to the TradingView Advanced Chart, finds patterns similar to the last 2 hours and shows the real hit rate of its own rules. The personal-use instance adds a 30-minute lab that calls buy, sell or undecided from 1-minute history, always next to how often that reading was right out of sample. No orders, no exchange keys and no promised returns.',
+        fr: 'Panneau d\'analyse technique de cryptoactifs en marque blanche (paires au comptant en USDT de Binance), vendu par ServiceDeck : il explique en langage clair la tendance de chaque paire sur 15 min, 30 min, 1 h, 1 jour, 1 semaine et 1 an, donne un score technique de 0 à 100 avec ses raisons, diffuse le prix et la bougie en direct (WebSocket de Binance) à côté du graphique avancé de TradingView, trouve des configurations semblables aux 2 dernières heures et montre le taux de réussite réel de ses propres règles. L\'instance à usage personnel ajoute un laboratoire de 30 minutes qui indique achat, vente ou indécis, toujours avec son taux de réussite hors échantillon. Aucun ordre, aucune clé de plateforme et aucune promesse de rendement.',
       },
       points: {
         pt: [
@@ -449,6 +542,7 @@ window.PORTFOLIO = {
       desc: {
         pt: 'Serviço de carteira digital e apostas em Go com arquitetura hexagonal, CQRS em carteiras/transações, processamento assíncrono via SQS e garantia transacional com Inbox/Outbox.',
         en: 'Wallet and wagering service in Go with hexagonal architecture, CQRS for wallet commands/queries, async SQS processing and transactional Inbox/Outbox.',
+        fr: 'Service de portefeuille numérique et de paris en Go avec architecture hexagonale, CQRS pour les commandes et requêtes de portefeuille, traitement asynchrone par SQS et Inbox/Outbox transactionnels.',
       },
       points: {
         pt: [
@@ -480,6 +574,7 @@ window.PORTFOLIO = {
       desc: {
         pt: 'Control Plane whitelabel da EgerlandDev Solutions: vitrine dos 5 SaaS (AgendaDeck, CantinaPay, MicroTrade Radar, ImobiDeck e LojaDeck), configurador com preview real do produto e perguntas de porte por SaaS, área do cliente com login, provisionamento automático das instâncias, calculadora de custo e margem por produto e fila administrativa.',
         en: 'White-label control plane for EgerlandDev Solutions: showcase of 5 SaaS products (AgendaDeck, CantinaPay, MicroTrade Radar, ImobiDeck and LojaDeck), configurator with the real product preview and per-product sizing questions, customer area with login, automatic instance provisioning, per-product cost & margin calculator and admin queue.',
+        fr: 'Plan de contrôle en marque blanche d\'EgerlandDev Solutions : vitrine de 5 produits SaaS (AgendaDeck, CantinaPay, MicroTrade Radar, ImobiDeck et LojaDeck), configurateur avec aperçu réel du produit et questions de dimensionnement, espace client avec connexion, provisionnement automatique des instances, calculateur de coût et de marge par produit et file d\'administration.',
       },
       points: {
         pt: [
@@ -509,25 +604,33 @@ window.PORTFOLIO = {
   ],
 
   experience: [
-    { role: { pt: 'Senior Software Engineer', en: 'Senior Software Engineer' }, company: { pt: 'Cadopay · SaaS de crédito B2B (white-label, multi-tenant)', en: 'Cadopay · B2B credit SaaS (white-label, multi-tenant)' }, location: { pt: 'Remoto', en: 'Remote' }, start: '2024-12', end: null,
+    { role: { pt: 'Senior Software Engineer', en: 'Senior Software Engineer', fr: 'Développeur logiciel senior' }, company: { pt: 'Cadopay · SaaS de crédito B2B (white-label, multi-tenant)', en: 'Cadopay · B2B credit SaaS (white-label, multi-tenant)', fr: 'Cadopay · SaaS de crédit B2B (marque blanche, multi-tenant)' }, location: { pt: 'Remoto', en: 'Remote', fr: 'Télétravail' }, start: '2024-12', end: null, cvSkip: [2, 3], // already under `impact` in the PDF
       stack: 'Node.js · TypeScript · AWS Lambda · Serverless · Step Functions · SQS/SNS · PostgreSQL · Redis · Docker · Next.js · React',
       points: { pt: [
           'Conduzo o onboarding e o ciclo de vida do cadastro num SaaS white-label multi-tenant de crédito B2B: elegibilidade, recadastro, auditoria e a máquina de estados orientada a eventos (Step Functions, SQS/SNS) por trás de cada registro.',
-          'Opero a esteira de KYC (validação documental, biometria, quiz, SMS e checagem de titularidade) e ajusto a régua de tentativas por método, reduzindo o gasto com verificações que falham.',
-          'Reduzi o custo por consulta a bureaus e aumentei a taxa de cadastro completo orquestrando bureaus em cascata com fallback por categoria, cache e normalização.',
+          'Opero a esteira de KYC (validação documental, biometria, quiz, SMS e checagem de titularidade) e ajusto a régua de tentativas por método, reduzindo[[ em {kycWaste}]] o gasto com verificações que falham.',
+          'Reduzi[[ em {bureauCost}]] o custo por consulta a bureaus e aumentei[[ em {registrationRate}]] a taxa de cadastro completo orquestrando bureaus em cascata com fallback por categoria, cache e normalização.',
           'Construí e mantenho conectores para mais de dez ERPs sobre uma camada base compartilhada que padroniza autenticação, mapeamento de campos e tratamento de erro.',
           'Migrei, com o time, o motor de crédito de regras codificadas para workflows configuráveis, permitindo política própria por cliente sem novo deploy.',
           'Entrego funcionalidades dos portais de backoffice, lojista e cliente final em Next.js/React e atuo direto com clientes em requisitos, PRDs e resposta a incidentes.',
         ],
         en: [
           'Own the customer onboarding and registration lifecycle of a multi-tenant, white-label B2B credit SaaS: eligibility, re-registration, auditing and the event-driven state machine (Step Functions, SQS/SNS) behind every record.',
-          'Run the KYC pipeline (document validation, biometrics, knowledge quizzes, SMS, ownership checks) and tune retry limits per method, cutting spend on failed verifications.',
-          'Cut cost per bureau query and raised the completed-registration rate by orchestrating data bureaus as a fallback cascade per category, with caching and normalization.',
+          'Run the KYC pipeline (document validation, biometrics, knowledge quizzes, SMS, ownership checks) and tune retry limits per method, cutting spend on failed verifications[[ by {kycWaste}]].',
+          'Cut cost per bureau query[[ by {bureauCost}]] and raised the completed-registration rate[[ by {registrationRate}]] with a fallback cascade of data bureaus per category, caching and normalization.',
           'Build and maintain connectors for 10+ ERP systems on a shared base layer that standardizes authentication, field mapping and error handling.',
           'Migrated the credit engine with the team from hard-coded rules to configurable workflows, so each client runs its own policy without a deployment.',
           'Ship back-office, merchant and end-customer portal features in Next.js/React and work directly with clients on requirements, product specs and incident response.',
+        ],
+        fr: [
+          'Responsable de l\'intégration des clients et du cycle de vie des inscriptions du SaaS : admissibilité, réinscription, audit et machine à états event-driven (Step Functions, SQS/SNS) derrière chaque dossier.',
+          'Exploitation du pipeline KYC (validation de documents, biométrie, questionnaires, SMS, vérification de titularité) et ajustement des limites de tentatives par méthode, avec réduction[[ de {kycWaste}]] des dépenses liées aux vérifications échouées.',
+          'Réduction[[ de {bureauCost}]] du coût par requête aux bureaux de données et hausse[[ de {registrationRate}]] du taux d\'inscriptions complétées grâce à une cascade de bureaux avec repli par catégorie, cache et normalisation.',
+          'Conception et maintien de connecteurs pour plus de dix ERP sur une couche de base partagée qui normalise l\'authentification, la correspondance des champs et la gestion des erreurs.',
+          'Migration, avec l\'équipe, du moteur de crédit vers des workflows configurables : chaque client a sa propre politique, sans déploiement.',
+          'Fonctionnalités des portails d\'administration, marchand et client final en Next.js/React; travail direct avec les clients (exigences, incidents).',
         ] } },
-    { role: { pt: 'Senior Software Engineer (Contrato)', en: 'Senior Software Engineer (Contract)' }, company: { pt: 'Trio', en: 'Trio' }, location: { pt: 'Remoto', en: 'Remote' }, start: '2025-04', end: '2025-12',
+    { role: { pt: 'Senior Software Engineer (Contrato paralelo / PJ)', en: 'Senior Software Engineer (Contract – Concurrent)', fr: 'Développeur logiciel senior (Contrat – Simultané)' }, company: { pt: 'Trio', en: 'Trio' }, location: { pt: 'Remoto', en: 'Remote', fr: 'Télétravail' }, start: '2025-04', end: '2025-12',
       stack: 'Go · GraphQL · PostgreSQL · AWS · Terraform · Kubernetes · Docker',
       points: { pt: [
           'Retornei por contrato, em paralelo ao cargo fixo, à mesma plataforma de gestão patrimonial para cliente norte-americano do setor de aposentadoria.',
@@ -538,8 +641,13 @@ window.PORTFOLIO = {
           'Returned on contract, alongside the full-time role, to the same wealth-management platform for a US client in the retirement sector.',
           'Extended the APIs that let financial institutions launch customizable investment experiences, with security and user engagement as the central requirements.',
           'Delivered features as self-contained, integration-ready APIs, shortening time to market and lowering the end client\'s capital expenditure.',
+        ],
+        fr: [
+          'Retour à contrat, en parallèle de l\'emploi permanent, sur la même plateforme de gestion de patrimoine d\'un client américain (retraite).',
+          'Évolution des API permettant aux institutions financières de lancer des expériences de placement sécurisées et personnalisables.',
+          'Livraison d\'API prêtes à intégrer, réduisant le délai de mise en marché et les dépenses en capital du client.',
         ] } },
-    { role: { pt: 'Senior Software Engineer (Contrato)', en: 'Senior Software Engineer (Contract)' }, company: { pt: 'Trio', en: 'Trio' }, location: { pt: 'Remoto', en: 'Remote' }, start: '2024-11', end: '2025-01',
+    { role: { pt: 'Senior Software Engineer (Contrato paralelo / PJ)', en: 'Senior Software Engineer (Contract – Concurrent)', fr: 'Développeur logiciel senior (Contrat – Simultané)' }, company: { pt: 'Trio', en: 'Trio' }, location: { pt: 'Remoto', en: 'Remote', fr: 'Télétravail' }, start: '2024-11', end: '2025-01',
       stack: 'Go · GraphQL · PostgreSQL · AWS · Terraform · Kubernetes · Docker',
       points: { pt: [
           'Desenvolvi, por contrato de curto prazo, funcionalidades de gestão patrimonial para cliente norte-americano do setor de aposentadoria.',
@@ -548,8 +656,12 @@ window.PORTFOLIO = {
         en: [
           'Built wealth-management features under a short-term contract for a US client in the retirement sector.',
           'Designed API-first products that let financial institutions launch customizable investment experiences with fast implementation.',
+        ],
+        fr: [
+          'Contrat de courte durée : fonctionnalités de gestion de patrimoine pour un client américain du secteur de la retraite.',
+          'Conception de produits API-first pour le lancement rapide d\'expériences de placement personnalisables.',
         ] } },
-    { role: { pt: 'Senior Software Engineer — Go', en: 'Senior Software Engineer — Go' }, company: { pt: 'Traive', en: 'Traive' }, location: { pt: 'Brasil', en: 'Brazil' }, start: '2023-01', end: '2024-11',
+    { role: { pt: 'Senior Software Engineer — Go', en: 'Senior Software Engineer — Go', fr: 'Développeur logiciel senior — Go' }, company: { pt: 'Traive', en: 'Traive' }, location: { pt: 'Brasil', en: 'Brazil', fr: 'Brésil' }, start: '2023-01', end: '2024-11',
       stack: 'Go · GraphQL · Kafka · PostgreSQL · Redis · S3 · Kubernetes · Terraform · Datadog · React',
       points: { pt: [
           'Construí os microsserviços em Go que pontuam pedidos de crédito agro para fundos de crédito, da ingestão de dados via Kafka ao score de risco final.',
@@ -562,8 +674,14 @@ window.PORTFOLIO = {
           'Delivered data enrichment and integrated the platform\'s products with client systems.',
           'Ran the services in production on Kubernetes with Terraform-managed infrastructure and Datadog observability.',
           'Maintained and extended the React frontend, prioritizing work from user feedback and system metrics.',
+        ],
+        fr: [
+          'Conception des microservices en Go qui évaluent les demandes de crédit agricole pour des fonds de crédit, de l\'ingestion de données par Kafka au score de risque final.',
+          'Enrichissement de données et intégration des produits de la plateforme aux systèmes des clients.',
+          'Exploitation des services en production sur Kubernetes, avec infrastructure gérée par Terraform et observabilité dans Datadog.',
+          'Maintien et évolution du frontend React, avec priorisation selon les commentaires des utilisateurs et les métriques du système.',
         ] } },
-    { role: { pt: 'Senior Software Engineer — Go', en: 'Senior Software Engineer — Go' }, company: { pt: 'Dock', en: 'Dock' }, location: { pt: 'Brasil', en: 'Brazil' }, start: '2022-06', end: '2022-12',
+    { role: { pt: 'Senior Software Engineer — Go', en: 'Senior Software Engineer — Go', fr: 'Développeur logiciel senior — Go' }, company: { pt: 'Dock', en: 'Dock' }, location: { pt: 'Brasil', en: 'Brazil', fr: 'Brésil' }, start: '2022-06', end: '2022-12', cvSkip: [1],
       stack: 'Go · GraphQL · PostgreSQL · RabbitMQ · Redis · S3 · Kubernetes · Terraform · Datadog',
       points: { pt: [
           'Conduzi melhorias de qualidade de código e pipelines de CI/CD em serviços Go distribuídos, refatorando projetos complexos e consolidando código duplicado entre times.',
@@ -574,8 +692,13 @@ window.PORTFOLIO = {
           'Led code-quality and CI/CD pipeline improvements across distributed Go services, refactoring complex projects and consolidating duplicated code across teams.',
           'Researched and implemented performance-tracking tooling and continuous update mechanisms.',
           'Ran critical updates and system migrations with minimal downtime, keeping availability intact.',
+        ],
+        fr: [
+          'Amélioration du code et des pipelines CI/CD de services Go distribués; consolidation du code dupliqué entre équipes.',
+          'Recherche et mise en place d\'outils de suivi des performances et de mécanismes de mise à jour continue.',
+          'Mises à jour critiques et migrations de systèmes avec une interruption de service minimale.',
         ] } },
-    { role: { pt: 'Software Engineer Pleno — Go', en: 'Mid-level Software Engineer — Go' }, company: { pt: 'Zak', en: 'Zak' }, location: { pt: 'São Paulo', en: 'São Paulo' }, start: '2021-11', end: '2022-06',
+    { role: { pt: 'Software Engineer Pleno — Go', en: 'Mid-level Software Engineer — Go', fr: 'Développeur logiciel intermédiaire — Go' }, company: { pt: 'Zak', en: 'Zak' }, location: { pt: 'São Paulo', en: 'São Paulo' }, start: '2021-11', end: '2022-06',
       stack: 'Go · PostgreSQL · MongoDB · Redis · Kafka · Kubernetes · Terraform · Datadog',
       points: { pt: [
           'Refatorei microsserviços legados de pagamentos, simplificando arquitetura e código para operações mais eficientes.',
@@ -584,8 +707,12 @@ window.PORTFOLIO = {
         en: [
           'Refactored complex legacy payment microservices, simplifying architecture and code for more efficient operations.',
           'Consolidated multiple payment methods and payloads under a single company standard.',
+        ],
+        fr: [
+          'Refonte de microservices de paiement hérités, avec simplification de l\'architecture et du code.',
+          'Consolidation de plusieurs modes de paiement et payloads selon une norme unique de l\'entreprise.',
         ] } },
-    { role: { pt: 'Software Engineer (Júnior a Pleno) — Node.js / Go', en: 'Software Engineer (Junior to Mid-level) — Node.js / Go' }, company: { pt: 'Stefanini', en: 'Stefanini' }, location: { pt: 'São Paulo', en: 'São Paulo' }, start: '2021-02', end: '2021-10',
+    { role: { pt: 'Software Engineer (Júnior a Pleno) — Node.js / Go', en: 'Software Engineer (Junior to Mid-level) — Node.js / Go', fr: 'Développeur logiciel (junior à intermédiaire) — Node.js / Go' }, company: { pt: 'Stefanini', en: 'Stefanini' }, location: { pt: 'São Paulo', en: 'São Paulo' }, start: '2021-02', end: '2021-10', cvSkip: [0], // the promotion is already under `impact`
       stack: 'Node.js · TypeScript · Go · Kafka · DynamoDB · ElasticSearch · Serverless · Docker',
       points: { pt: [
           'Migrei de QA para engenharia na mesma empresa e fui promovido a pleno em quatro meses.',
@@ -598,48 +725,84 @@ window.PORTFOLIO = {
           'Reworked banking transaction flows to cover top-ups, mobile transactions and Pix instant payments.',
           'Built integrations with Topázio, Votorantim and ABC banks, plus customer data enrichment through the PH3A bureau on the Topaz core banking system.',
           'Reconciled banking data between the client and BV bank.',
+        ],
+        fr: [
+          'Passage de l\'assurance qualité au développement dans la même entreprise, puis promotion au niveau intermédiaire en quatre mois.',
+          'Refonte des flux de transactions bancaires : recharges, transactions mobiles et paiements instantanés Pix.',
+          'Intégrations avec les banques Topázio, Votorantim et ABC, et enrichissement des données clients par le bureau PH3A sur le système bancaire central Topaz.',
+          'Rapprochement des données bancaires entre le client et la banque BV.',
         ] } },
-    { role: { pt: 'Freelance Golang Developer', en: 'Freelance Golang Developer' }, cv: 'brief', company: { pt: 'Confidencial', en: 'Confidential' }, location: { pt: 'São Paulo', en: 'São Paulo' }, start: '2021-05', end: '2021-06',
+    { role: { pt: 'Freelance Golang Developer', en: 'Freelance Golang Developer', fr: 'Développeur Golang pigiste' }, cv: 'brief', company: { pt: 'Confidencial', en: 'Confidential', fr: 'Confidentiel' }, location: { pt: 'São Paulo', en: 'São Paulo' }, start: '2021-05', end: '2021-06',
       stack: 'Go · Docker',
       points: { pt: ['Entreguei APIs, migrações de framework, correções de bugs e revisões de código para cliente sob contrato.'],
-                en: ['Delivered APIs, framework migrations, bug fixes and code reviews for a client under contract.'] } },
-    { role: { pt: 'QA Engineer', en: 'QA Engineer' }, company: { pt: 'Stefanini', en: 'Stefanini' }, location: { pt: 'São Paulo', en: 'São Paulo' }, start: '2020-05', end: '2021-02',
+                en: ['Delivered APIs, framework migrations, bug fixes and code reviews for a client under contract.'],
+        fr: [
+          'Livraison d\'API, migrations de framework, corrections de bogues et revues de code pour un client à contrat.',
+        ] } },
+    { role: { pt: 'QA Engineer', en: 'QA Engineer', fr: 'Analyste en assurance qualité (QA)' }, cv: 'brief', company: { pt: 'Stefanini', en: 'Stefanini' }, location: { pt: 'São Paulo', en: 'São Paulo' }, start: '2020-05', end: '2021-02',
       stack: 'Appium · Node.js · Postman · Axios · AWS Lambda · CloudWatch',
       points: { pt: ['Testei apps React Native manualmente e com automação (Appium), validando APIs e gerando massas de teste via automações REST.', 'Configurei monitoramento e alarmes de erro na AWS para os fluxos sob teste, antecipando falhas antes do release.'],
-                en: ['Tested React Native apps manually and with automation (Appium), validating APIs and generating test data through REST automations.', 'Set up AWS monitoring and error alarms for the flows under test, surfacing failures before release.'] } },
-    { role: { pt: 'QA Engineer', en: 'QA Engineer' }, company: { pt: 'MarketUP', en: 'MarketUP' }, location: { pt: 'São Paulo', en: 'São Paulo' }, start: '2019-06', end: '2020-04',
+                en: ['Tested React Native apps manually and with automation (Appium), validating APIs and generating test data through REST automations.', 'Set up AWS monitoring and error alarms for the flows under test, surfacing failures before release.'],
+        fr: [
+          'Tests manuels et automatisés (Appium) d\'applications React Native, validation d\'API et génération de données de test.',
+          'Surveillance et alarmes d\'erreur sur AWS pour les flux testés.',
+        ] } },
+    { role: { pt: 'QA Engineer', en: 'QA Engineer', fr: 'Analyste en assurance qualité (QA)' }, cv: 'brief', company: { pt: 'MarketUP', en: 'MarketUP' }, location: { pt: 'São Paulo', en: 'São Paulo' }, start: '2019-06', end: '2020-04', cvSkip: [1],
       stack: 'Selenium WebDriver JS · OrangeTesting · BDD/TDD · JavaScript · jQuery',
       points: { pt: ['Automatizei testes end-to-end com Selenium WebDriver e OrangeTesting, sob práticas de BDD e TDD.', 'Avaliei qualidade e desempenho dos sistemas da empresa e reportei regressões para os times de desenvolvimento.'],
-                en: ['Automated end-to-end tests with Selenium WebDriver and OrangeTesting under BDD and TDD practices.', 'Assessed the quality and performance of the company\'s systems and reported regressions to the development teams.'] } },
-    { role: { pt: 'Freelance Game Developer', en: 'Freelance Game Developer' }, cv: 'brief', company: { pt: 'Freelance', en: 'Freelance' }, location: { pt: 'São Paulo', en: 'São Paulo' }, start: '2016-12', end: '2019-06',
+                en: ['Automated end-to-end tests with Selenium WebDriver and OrangeTesting under BDD and TDD practices.', 'Assessed the quality and performance of the company\'s systems and reported regressions to the development teams.'],
+        fr: [
+          'Automatisation de tests de bout en bout avec Selenium WebDriver et OrangeTesting, selon les pratiques BDD et TDD.',
+          'Évaluation de la qualité et des performances des systèmes de l\'entreprise et signalement des régressions aux équipes de développement.',
+        ] } },
+    { role: { pt: 'Freelance Game Developer', en: 'Freelance Game Developer', fr: 'Développeur de jeux pigiste' }, cv: 'brief', company: { pt: 'Freelance', en: 'Freelance', fr: 'Travail autonome' }, location: { pt: 'São Paulo', en: 'São Paulo' }, start: '2016-12', end: '2019-06',
       stack: 'Unity · C# · Unreal Engine 4 · Blueprint/C++ · Rigging',
       points: { pt: ['Unity (C#), Unreal Engine 4 (Blueprint/C++) e rigging de personagens: construí inventários, menus, sistemas de vida e respawn e IA de inimigos, e adaptei jogos para mobile sem perda de desempenho.'],
-                en: ['Unity (C#), Unreal Engine 4 (Blueprint/C++) and character rigging: built inventories, menus, health and respawn systems and enemy AI, and ported games to mobile without losing performance.'] } },
+                en: ['Unity (C#), Unreal Engine 4 (Blueprint/C++) and character rigging: built inventories, menus, health and respawn systems and enemy AI, and ported games to mobile without losing performance.'],
+        fr: [
+          'Unity (C#), Unreal Engine 4 (Blueprint/C++) et rigging de personnages : inventaires, menus, systèmes de vie et IA ennemie, et portage de jeux sur mobile.',
+        ] } },
   ],
 
   skills: [
-    { title: { pt: 'Backend', en: 'Backend' }, items: ['Go', 'Node.js', 'TypeScript', 'REST / OpenAPI', 'GraphQL', 'gRPC', { pt: 'Microsserviços', en: 'Microservices' }, { pt: 'Arquitetura orientada a eventos', en: 'Event-driven architecture' }, { pt: 'Sistemas distribuídos', en: 'Distributed systems' }, { pt: 'Arquitetura hexagonal', en: 'Hexagonal architecture' }] },
-    { title: { pt: 'Cloud & Infra', en: 'Cloud & Infra' }, items: ['AWS (Lambda, SQS/SNS, Step Functions)', 'Kubernetes', 'Docker', 'Terraform', 'AWS CDK / SAM', 'Serverless', 'CI/CD (GitHub Actions)', 'Datadog'] },
-    { title: { pt: 'Dados & Mensageria', en: 'Data & Messaging' }, items: ['PostgreSQL', 'MongoDB', 'DynamoDB', 'Redis', 'Kafka', 'RabbitMQ', 'ElasticSearch', 'Firestore'] },
-    { title: { pt: 'Frontend & Mobile', en: 'Frontend & Mobile' }, items: ['React', 'Tailwind CSS', 'Vite', 'Flutter', 'React Native / Expo', { pt: 'Kotlin & Swift (módulos nativos)', en: 'Kotlin & Swift (native modules)' }] },
-    { title: { pt: 'Games & 3D', en: 'Games & 3D' }, cv: false, items: ['Unreal Engine (C++ / Blueprint)', 'Unity (C#)', { pt: 'Rigging de personagens', en: 'Character rigging' }] },
-    { title: { pt: 'Práticas', en: 'Practices' }, items: [{ pt: 'Refatoração de legado', en: 'Legacy refactoring' }, { pt: 'Migrações sem downtime', en: 'Zero-downtime migrations' }, { pt: 'Testes (unit, httptest, fakes)', en: 'Testing (unit, httptest, fakes)' }, { pt: 'Documentação técnica', en: 'Technical documentation' }, 'Code review', { pt: 'Trabalho com produto', en: 'Product collaboration' }] },
+    { title: { pt: 'Backend', en: 'Backend' }, items: ['Go', 'Node.js', 'TypeScript', 'REST / OpenAPI', 'GraphQL', 'gRPC', { pt: 'Microsserviços', en: 'Microservices', fr: 'Microservices' }, { pt: 'Arquitetura orientada a eventos', en: 'Event-driven architecture', fr: 'Architecture événementielle (event-driven)' }, { pt: 'Sistemas distribuídos', en: 'Distributed systems', fr: 'Systèmes distribués' }, { pt: 'Arquitetura hexagonal', en: 'Hexagonal architecture', fr: 'Architecture hexagonale' }] },
+    { title: { pt: 'Cloud & Infra', en: 'Cloud & Infra', fr: 'Infonuagique et infrastructure' }, items: ['AWS (Lambda, SQS/SNS, Step Functions)', 'Kubernetes', 'Docker', 'Terraform', 'AWS CDK / SAM', 'Serverless', 'CI/CD (GitHub Actions)', 'Datadog'] },
+    { title: { pt: 'Dados & Mensageria', en: 'Data & Messaging', fr: 'Données et messagerie' }, items: ['PostgreSQL', 'MongoDB', 'DynamoDB', 'Redis', 'Kafka', 'RabbitMQ', 'ElasticSearch', 'Firestore'] },
+    { title: { pt: 'Frontend & Mobile', en: 'Frontend & Mobile', fr: 'Frontend et mobile' }, items: ['React', 'Tailwind CSS', 'Vite', 'Flutter', 'React Native / Expo', { pt: 'Kotlin & Swift (módulos nativos)', en: 'Kotlin & Swift (native modules)', fr: 'Kotlin et Swift (modules natifs)' }] },
+    { title: { pt: 'Games & 3D', en: 'Games & 3D', fr: 'Jeux et 3D' }, cv: false, items: ['Unreal Engine (C++ / Blueprint)', 'Unity (C#)', { pt: 'Rigging de personagens', en: 'Character rigging', fr: 'Rigging de personnages' }] },
+    { title: { pt: 'Práticas', en: 'Practices', fr: 'Pratiques' }, items: [{ pt: 'Refatoração de legado', en: 'Legacy refactoring', fr: 'Refonte de systèmes hérités' }, { pt: 'Migrações sem downtime', en: 'Zero-downtime migrations', fr: 'Migrations sans interruption de service' }, { pt: 'Testes (unit, httptest, fakes)', en: 'Testing (unit, httptest, fakes)', fr: 'Tests (unitaires, httptest, fakes)' }, { pt: 'Documentação técnica', en: 'Technical documentation', fr: 'Documentation technique' }, { pt: 'Code review', en: 'Code review', fr: 'Revue de code' }, { pt: 'Trabalho com produto', en: 'Product collaboration', fr: 'Collaboration avec le produit' }] },
   ],
 
   education: [
-    { title: { pt: 'Tecnólogo em Análise e Desenvolvimento de Sistemas', en: 'Associate Degree in Systems Analysis and Development' }, school: { pt: 'Universidade Anhembi Morumbi (Laureate)', en: 'Anhembi Morumbi University (Laureate)' }, year: '2022' },
-    { cv: false, title: { pt: 'Programação para Unreal Engine 4', en: 'Game Programming for Unreal Engine 4' }, school: { pt: 'Axis — Escola de Arte e Efeitos Visuais', en: 'Axis — School of Art and Visual Effects' }, year: '2018' },
-    { cv: false, title: { pt: 'Personagem 3D', en: '3D Character' }, school: { pt: 'Axis — Escola de Arte e Efeitos Visuais', en: 'Axis — School of Art and Visual Effects' }, year: '2019' },
+    { title: { pt: 'Tecnólogo em Análise e Desenvolvimento de Sistemas', en: 'Associate Degree in Systems Analysis and Development', fr: 'Diplôme d\'études collégiales / Tecnólogo en Analyse et Développement de Systèmes' }, school: { pt: 'Universidade Anhembi Morumbi (Laureate)', en: 'Anhembi Morumbi University (Laureate)', fr: 'Universidade Anhembi Morumbi (Laureate)' }, year: '2022' },
+    { cv: false, title: { pt: 'Programação para Unreal Engine 4', en: 'Game Programming for Unreal Engine 4', fr: 'Programmation de jeux pour Unreal Engine 4' }, school: { pt: 'Axis — Escola de Arte e Efeitos Visuais', en: 'Axis — School of Art and Visual Effects', fr: 'Axis — École d\'art et d\'effets visuels' }, year: '2018' },
+    { cv: false, title: { pt: 'Personagem 3D', en: '3D Character', fr: 'Personnage 3D' }, school: { pt: 'Axis — Escola de Arte e Efeitos Visuais', en: 'Axis — School of Art and Visual Effects', fr: 'Axis — École d\'art et d\'effets visuels' }, year: '2019' },
   ],
 
   languages: [
-    { name: { pt: 'Português', en: 'Portuguese' }, level: { pt: 'Nativo', en: 'Native' } },
-    { name: { pt: 'Inglês', en: 'English' }, level: { pt: 'Avançado (uso profissional diário)', en: 'Advanced (professional working proficiency)' } },
-    { name: { pt: 'Espanhol', en: 'Spanish' }, level: { pt: 'Básico (A1)', en: 'Beginner (A1)' } },
+    { name: { pt: 'Português', en: 'Portuguese', fr: 'Portugais' }, level: { pt: 'Nativo', en: 'Native', fr: 'Langue maternelle' } },
+    { name: { pt: 'Inglês', en: 'English', fr: 'Anglais' }, level: { pt: 'Avançado (uso profissional diário)', en: 'Advanced (professional working proficiency)', fr: 'Avancé (usage professionnel quotidien)' } },
+    { name: { pt: 'Espanhol', en: 'Spanish', fr: 'Espagnol' }, level: { pt: 'Básico (A1)', en: 'Beginner (A1)', fr: 'Débutant (A1)' } },
+    /* Fill the level (all three languages) to list French on the site and in the PDF; empty levels stay hidden. */
+    { name: { pt: 'Francês', en: 'French', fr: 'Français' }, level: { pt: '', en: '', fr: '' } },
   ],
 
   goals: {
     pt: ['Tornar-me Principal Engineer', 'Ajudar times e empresas a prosperar com engenharia sólida'],
     en: ['Become a Principal Engineer', 'Help teams and companies thrive through solid engineering'],
+    fr: ['Devenir Principal Engineer', 'Aider les équipes et les entreprises à prospérer grâce à une ingénierie solide'],
   },
 };
+
+/* Resolve the [[...{metric}...]] slots once, so the site, the résumé and the cover letter all read finished text. */
+(function () {
+  const { metrics, impact, experience } = window.PORTFOLIO;
+  const fill = (lang) => (text) => text.replace(/\[\[(.*?)\{(\w+)\}(.*?)\]\]/g, (_, before, key, after) => {
+    if (!metrics[key]) return '';
+    const value = lang === 'fr' ? metrics[key].replace(/\s*%/, '\u00a0%') : metrics[key];
+    return before + value + after;
+  });
+  [impact, ...experience.map((x) => x.points)].forEach((byLang) => {
+    Object.keys(byLang).forEach((lang) => { byLang[lang] = byLang[lang].map(fill(lang)); });
+  });
+})();

@@ -52,10 +52,12 @@ p { margin: 0; }
 .brand__name { display: none; }
 @media (min-width: 600px) { .brand__name { display: inline; } }
 .nav__links { display: none; gap: 1.6rem; font-size: .92rem; color: var(--muted); }
-.nav__cta { display: none; margin-left: auto; white-space: nowrap; }
-@media (min-width: 600px) { .nav__cta { display: inline-flex; } }
+/* .nav prefix: .btn sets display further down and would win otherwise */
+.nav .nav__cta { display: none; margin-left: auto; white-space: nowrap; }
+@media (min-width: 600px) { .nav .nav__cta { display: inline-flex; } }
 .nav__links a:hover { color: var(--text); }
-@media (min-width: 820px) { .nav__links { display: flex; } }
+.nav__links a { white-space: nowrap; }
+@media (min-width: 1000px) { .nav__links { display: flex; } }
 .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); }
 .lang button { border: 0; background: transparent; color: var(--muted); font: 600 .75rem var(--font-mono); padding: .35rem .7rem; border-radius: 999px; cursor: pointer; letter-spacing: .08em; }
 .lang button[aria-pressed="true"] { background: var(--accent); color: #0b0e14; }
@@ -189,3 +191,22 @@ button.btn:disabled { opacity: .6; cursor: progress; transform: none; }
 .lightbox img { max-height: 82vh; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Cover letter tool */
+.letter { max-width: 900px; }
+.letter .section__head { margin-bottom: 2rem; }
+.letter__title { font-size: clamp(1.9rem, 3.2vw, 2.6rem); }
+.letter label { display: block; margin-bottom: .4rem; color: var(--muted); font-size: .9rem; }
+.letter textarea, .letter input { width: 100%; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; font-size: 1rem; }
+.letter textarea { resize: vertical; line-height: 1.6; }
+.letter textarea:focus-visible, .letter input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.letter__form, .letter__result { display: grid; gap: 1.25rem; justify-items: start; }
+.letter__form > textarea { margin-top: -.85rem; }
+.letter__fields { display: grid; gap: 1.25rem; width: 100%; }
+@media (min-width: 720px) { .letter__fields { grid-template-columns: 1fr 1fr; } }
+.letter__result { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+.letter__result[hidden] { display: none; }
+.letter__result .hero__actions { margin-top: 0; }
+.letter__note { color: var(--muted); font-size: .92rem; }
+.letter__note:empty { display: none; }
+.letter__note--gap { color: var(--accent-2); }

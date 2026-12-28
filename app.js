@@ -1,6 +1,8 @@
 (function () {
   const DATA = window.PORTFOLIO;
-  const SUPPORTED = ['pt', 'en'];
+  const SUPPORTED = ['pt', 'en', 'fr'];
+  const HTML_LANG = { pt: 'pt-BR', en: 'en', fr: 'fr-CA' };
+  const OG_LOCALE = { pt: 'pt_BR', en: 'en_US', fr: 'fr_CA' };
   const MONTHS = DATA.months;
 
   function detectLang() {
@@ -10,11 +12,13 @@
       const saved = localStorage.getItem('lang');
       if (SUPPORTED.includes(saved)) return saved;
     } catch (_) { /* storage blocked */ }
-    return (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+    const browser = (navigator.language || 'pt').slice(0, 2).toLowerCase();
+    return SUPPORTED.includes(browser) ? browser : 'en';
   }
 
   const t = (lang, key) => (DATA.ui[lang] && DATA.ui[lang][key]) || DATA.ui.pt[key] || key;
-  const pick = (lang, value) => (value && typeof value === 'object' && !Array.isArray(value) ? value[lang] ?? value.pt : value);
+  const pick = (lang, value) => (value && typeof value === 'object' && !Array.isArray(value) ? value[lang] ?? value.en : value);
+  const list = (lang, value) => value[lang] || value.en;
   const el = (tag, attrs = {}, children = []) => {
     const node = document.createElement(tag);
     Object.entries(attrs).forEach(([k, v]) => {
@@ -116,7 +120,7 @@
           el('span', { class: `badge badge--${p.status}`, text: t(lang, `labels.status.${p.status}`) }),
         ]),
         el('p', { class: 'project__desc', text: pick(lang, p.desc) }),
-        el('ul', { class: 'project__points' }, (p.points[lang] || p.points.pt).map((pt) => el('li', { text: pt }))),
+        el('ul', { class: 'project__points' }, list(lang, p.points).map((pt) => el('li', { text: pt }))),
         el('div', { class: 'tags' }, p.tags.map((tag) => el('span', { class: 'tag', text: tag }))),
         links,
         p.repoPrivate ? el('p', { class: 'project__note', text: `// ${t(lang, 'labels.private')}` }) : null,
@@ -142,7 +146,7 @@
           document.createTextNode(`${pick(lang, x.role)} · `),
           el('span', { class: 'tl__company', text: pick(lang, x.company) }),
         ]),
-        el('ul', { class: 'tl__points' }, (x.points[lang] || x.points.pt).map((pt) => el('li', { text: pt }))),
+        el('ul', { class: 'tl__points' }, list(lang, x.points).map((pt) => el('li', { text: pt }))),
         el('p', { class: 'tl__stack', text: x.stack }),
       ]));
     });
@@ -161,7 +165,7 @@
 
   function renderImpact(lang) {
     const root = document.getElementById('impact-list');
-    const items = (DATA.impact && (DATA.impact[lang] || DATA.impact.pt)) || [];
+    const items = list(lang, DATA.impact);
     root.replaceChildren(...items.map((text) => el('li', { text })));
     root.closest('section').hidden = items.length === 0;
   }
@@ -170,11 +174,11 @@
     const edu = document.getElementById('education-list');
     edu.replaceChildren(...DATA.education.map((e) => el('li', {}, [el('strong', { text: pick(lang, e.title) }), el('span', { text: `${pick(lang, e.school)} · ${e.year}` })])));
     const langs = document.getElementById('languages-list');
-    langs.replaceChildren(...DATA.languages.map((l) => el('li', {}, [el('strong', { text: pick(lang, l.name) }), el('span', { text: pick(lang, l.level) })])));
+    langs.replaceChildren(...DATA.languages.filter((l) => pick(lang, l.level)).map((l) => el('li', {}, [el('strong', { text: pick(lang, l.name) }), el('span', { text: pick(lang, l.level) })])));
     const goals = document.getElementById('goals-list');
-    goals.replaceChildren(...(DATA.goals[lang] || DATA.goals.pt).map((g) => el('li', {}, [el('strong', { text: g })])));
+    goals.replaceChildren(...list(lang, DATA.goals).map((g) => el('li', {}, [el('strong', { text: g })])));
     // Goals read as filler to North American recruiters; keep the block for the Brazilian page only.
-    document.getElementById('goals-block').hidden = lang === 'en';
+    document.getElementById('goals-block').hidden = lang !== 'pt';
   }
 
   function applyStatic(lang) {
@@ -191,9 +195,10 @@
     setMeta('meta[name="description"]', t(lang, 'meta.description'));
     setMeta('meta[property="og:title"]', t(lang, 'meta.ogTitle'));
     setMeta('meta[property="og:description"]', t(lang, 'meta.description'));
-    setMeta('meta[property="og:locale"]', lang === 'pt' ? 'pt_BR' : 'en_US');
-    setMeta('meta[property="og:locale:alternate"]', lang === 'pt' ? 'en_US' : 'pt_BR');
-    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    setMeta('meta[property="og:locale"]', OG_LOCALE[lang]);
+    const alternates = SUPPORTED.filter((l) => l !== lang);
+    document.querySelectorAll('meta[property="og:locale:alternate"]').forEach((node, i) => node.setAttribute('content', OG_LOCALE[alternates[i]]));
+    document.documentElement.lang = HTML_LANG[lang];
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   }
 
@@ -279,6 +284,8 @@
       buttons.forEach((b) => { b.disabled = false; b.textContent = `${t(currentLang, 'hero.cv')} ↓`; });
     }
   }));
+  // The cover letter tool is for the site's owner: its tab only shows in browsers that have opened the page.
+  try { document.getElementById('letter-link').hidden = localStorage.getItem('letterTool') !== '1'; } catch (_) { /* storage blocked */ }
   document.getElementById('year').textContent = new Date().getFullYear();
   setLang(detectLang(), false);
 })();
