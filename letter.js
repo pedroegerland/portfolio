@@ -19,7 +19,7 @@
     ['PHP', /\bphp\b|\blaravel\b/i], ['Rust', /\brust\b/i], ['Scala', /\bscala\b/i], ['Elixir', /\belixir\b/i], ['Azure', /\bazure\b/i],
     ['GCP', /\bgcp\b|google cloud/i], ['Angular', /\bangular\b/i], ['Vue', /\bvue(?:\.?js)?\b/i], ['MySQL', /\bmysql\b/i], ['Oracle', /\boracle\b/i],
     ['Snowflake', /\bsnowflake\b/i], ['Ansible', /\bansible\b/i], ['Jenkins', /\bjenkins\b/i],
-    ['Francês / French', /\bfran[cç][eê]s\b|\bfrançais\b|\bfrench\b|\bbiling(?:ual|ue)\b/i],
+    ['francês acima do básico', /\bfran[cç][eê]s\b|\bfrançais\b|\bfrench\b|\bbiling(?:ual|ue)\b/i],
   ];
 
   // The business domain says more than the tooling, which the stack sentence already covers.

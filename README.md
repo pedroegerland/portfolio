@@ -20,7 +20,7 @@ Published at **https://pedroegerland.github.io/portfolio/** through GitHub Pages
   single-column PDF in the browser from `data.js` in the active language (`cv.js` + pdfmake, loaded on demand): A4 for PT, Letter for EN and FR.
   Entries flagged `cv: 'brief'` become one line in the PDF and `cv: false` stay on the site only.
 - Métricas: preencha `metrics` em `data.js` (ex.: `bureauCost: '32%'`) e o número entra nas frases marcadas com `[[ ... {bureauCost}]]`,
-  no site e no PDF, nos três idiomas; vazio, o trecho some. O nível de francês funciona igual, em `languages`. / Metrics: fill `metrics`
+  no site e no PDF, nos três idiomas; vazio, o trecho some. / Metrics: fill `metrics`
   in `data.js` and the number shows up in every marked sentence; while empty, the segment is dropped.
 - [`cover-letter.html`](cover-letter.html) gera a carta de apresentação (PT-BR, EN-CA, FR-CA) a partir da empresa e da descrição da vaga coladas,
   cruzando a vaga com o currículo por palavras-chave ([`letter.js`](letter.js)), sem IA nem servidor. A página é `noindex` e a aba só aparece

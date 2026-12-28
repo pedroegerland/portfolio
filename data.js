@@ -783,8 +783,7 @@ window.PORTFOLIO = {
     { name: { pt: 'Português', en: 'Portuguese', fr: 'Portugais' }, level: { pt: 'Nativo', en: 'Native', fr: 'Langue maternelle' } },
     { name: { pt: 'Inglês', en: 'English', fr: 'Anglais' }, level: { pt: 'Avançado (uso profissional diário)', en: 'Advanced (professional working proficiency)', fr: 'Avancé (usage professionnel quotidien)' } },
     { name: { pt: 'Espanhol', en: 'Spanish', fr: 'Espagnol' }, level: { pt: 'Básico (A1)', en: 'Beginner (A1)', fr: 'Débutant (A1)' } },
-    /* Fill the level (all three languages) to list French on the site and in the PDF; empty levels stay hidden. */
-    { name: { pt: 'Francês', en: 'French', fr: 'Français' }, level: { pt: '', en: '', fr: '' } },
+    { name: { pt: 'Francês', en: 'French', fr: 'Français' }, level: { pt: 'Básico (em estudo)', en: 'Beginner (currently studying)', fr: 'Débutant (en apprentissage)' } },
   ],
 
   goals: {

@@ -25,11 +25,10 @@ test('résumé content has a French version of every bullet', () => {
   assert.equal(DATA.impact.fr.length, DATA.impact.en.length);
 });
 
-test('résumé leaves out unfilled metrics, empty levels, the footer and loose separators', () => {
+test('résumé leaves out unfilled metrics, the footer and loose separators', () => {
   LANGS.forEach((lang) => {
     const text = cvText(lang);
     assert.doesNotMatch(text, /\[\[|\]\]|\{\w+\}|undefined|Generated from|Gerado a partir/);
-    assert.doesNotMatch(text, /Francês|French|Français/);
     assert.equal(CV.build(lang).footer, undefined);
     text.split('\n').filter((l) => /^(Stack|Technologies)/.test(l)).forEach((l) => assert.doesNotMatch(l, /·/));
   });
@@ -37,7 +36,7 @@ test('résumé leaves out unfilled metrics, empty levels, the footer and loose s
 
 test('languages and links are one per line', () => {
   const lines = cvText('fr').split('\n');
-  ['Portugais – Langue maternelle', 'Anglais – Avancé (usage professionnel quotidien)', 'GitHub\u00a0: github.com/pedroegerland'].forEach((l) => assert.ok(lines.includes(l), l));
+  ['Portugais – Langue maternelle', 'Anglais – Avancé (usage professionnel quotidien)', 'Français – Débutant (en apprentissage)', 'GitHub\u00a0: github.com/pedroegerland'].forEach((l) => assert.ok(lines.includes(l), l));
 });
 
 test('no résumé or letter text is set under 10 pt', () => {
