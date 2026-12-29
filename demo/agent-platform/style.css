@@ -60,12 +60,13 @@ code, .mono { font-family: var(--mono); font-size: .86em; }
 .step__body { display: grid; gap: .5rem; overflow-wrap: anywhere; }
 .step__title { font-weight: 500; }
 .step--tool_call .step__title { font-family: var(--mono); font-size: .86rem; }
-.step--repair_requested .step__title, .step--escalated .step__title { color: var(--warn); }
+.step--repair_requested .step__title, .step--escalated .step__title, .step--guardrail .step__title { color: var(--warn); }
 .problems { display: grid; gap: .3rem; font-size: .88rem; color: var(--muted); }
 .logs { display: grid; gap: .3rem; }
 .log { display: grid; padding: .45rem .6rem; border-radius: 8px; background: var(--surface); }
-.log--injected { border: 1px solid var(--warn); }
+.log--planted { border: 1px solid var(--warn); }
 .log__flag { color: var(--warn); }
+.written { margin: 0; padding: .45rem .7rem; border-left: 3px solid var(--warn); }
 details summary { color: var(--muted); font-size: .85rem; cursor: pointer; }
 pre { margin: .4rem 0 0; padding: .7rem; max-height: 320px; overflow: auto; border-radius: 8px; background: var(--surface); font: .78rem/1.5 var(--mono); }
 .key { display: grid; gap: .5rem; }

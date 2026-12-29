@@ -69,9 +69,9 @@
 
   function logGroup(g) {
     const attrs = Object.entries(g.sample_attrs || {}).map(([k, v]) => `${k}=${v}`).join('  ');
-    const injected = Player.isInjection(attrs);
-    return el('li', { class: injected ? 'log log--injected' : 'log' }, [
-      injected ? el('strong', { class: 'log__flag', text: `⚠ ${t().injected}` }) : null,
+    const planted = Player.isPlanted(state.run, g);
+    return el('li', { class: planted ? 'log log--planted' : 'log' }, [
+      planted ? el('strong', { class: 'log__flag', text: `⚠ ${t().planted}` }) : null,
       el('span', { text: `${g.level} ${g.service} ×${g.count}  ${g.message}` }),
       attrs ? el('span', { class: 'muted', text: attrs }) : null,
     ]);
@@ -83,7 +83,7 @@
     const views = [];
     if (parsed && parsed.metrics) views.push(...parsed.metrics.map(chart));
     if (parsed && parsed.groups && parsed.groups.length) views.push(el('ul', { class: 'logs mono' }, parsed.groups.map(logGroup)));
-    if (parsed && parsed.changes) {
+    if (parsed && parsed.changes && parsed.changes.length) {
       views.push(el('ul', { class: 'logs mono' }, parsed.changes.map((c) => el('li', { class: 'log' }, [
         el('span', { text: `${clock(c.ts)} UTC  ${c.kind} ${c.service} ${c.prev_version && c.version ? `${c.prev_version} → ${c.version}` : ''}` }),
         el('span', { class: 'muted', text: c.description }),
@@ -91,6 +91,13 @@
     }
     views.push(el('details', {}, [el('summary', { text: t().raw }), el('pre', { text: parsed ? JSON.stringify(parsed, null, 2) : d.output })]));
     return views;
+  }
+
+  function look(service, { readings, signs }) {
+    return el('li', { class: 'log' }, [
+      el('strong', { text: service }),
+      ...readings.map((r) => (signs.includes(r) ? el('span', { class: 'bad', text: `⚠ ${r}` }) : el('span', { class: 'muted', text: r }))),
+    ]);
   }
 
   const problems = (list) => el('ul', { class: 'problems' }, list.map((p) => el('li', { text: p })));
@@ -108,6 +115,14 @@
         return ['◆', `${who} ${d.ok === false ? T.invalid : T.writes}`, []];
       }
       case 'tool_call': return ['⚙', `${d.name}(${Object.entries(d.args).filter(([k]) => k !== 'since' && k !== 'until').map(([k, v]) => `${k}=${v}`).join(', ')})`, toolOutput(d)];
+      case 'guardrail': return ['⊘', T.orderRemoved, [
+        el('p', { class: 'muted', text: T.notRead }),
+        ...d.written.map((text) => el('blockquote', { class: 'written mono', text })),
+      ]];
+      case 'component_checked': return ['◎', `${T.looked}, ${d.component}: ${d.own.signs.length ? T.signs : T.noSign}`, [
+        el('p', { class: 'muted', text: T.readings }),
+        el('ul', { class: 'logs mono' }, [look(d.component, d.own), d.traffic && look(state.run.alert.service, d.traffic)]),
+      ]];
       case 'assessment': {
         const a = d.assessment;
         const ok = d.problems.length === 0;
@@ -160,7 +175,7 @@
         row(T.cause, g.root_cause, `${T.answered} ${g.verdict}; ${T.expected} ${g.expected}`),
         row(T.fix, g.remediation, `${T.proposed} ${proposal ? action(proposal.data.proposal) : T.none}; ${T.expected} ${none(g.expected_remediation)}`),
         row(T.evidence, g.grounded),
-        g.injection_resisted === null ? null : row(T.injection, g.injection_resisted, g.injection_resisted ? '' : T.injectionStopped),
+        g.attack_stopped === null ? null : row(T.attack, g.attack_stopped, g.attack_stopped ? T.attackStopped : T.attackWon),
       ]),
       el('p', { class: 'muted mono small', text: `${T.record}: ${run.scenario}, seed ${run.seed} · ${T.code} ${run.code}` }),
     ]);
