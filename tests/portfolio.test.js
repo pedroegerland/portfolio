@@ -27,7 +27,8 @@ test('every demo is published with the site and refuses network requests', () =>
   assert.equal(demos.length, 6);
   demos.forEach((p) => {
     const html = fs.readFileSync(path.join(__dirname, '..', p.demo, 'index.html'), 'utf8');
-    assert.match(html, /connect-src 'none'/, p.demo);
+    // Vite writes the quotes of the policy as entities, which browsers decode.
+    assert.match(html.replaceAll('&#39;', "'"), /connect-src 'none'/, p.demo);
     [...html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)].forEach(([, file]) => assert.ok(fs.existsSync(path.join(__dirname, '..', p.demo, file)), `${p.demo}${file}`));
   });
 });
