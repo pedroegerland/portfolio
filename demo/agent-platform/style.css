@@ -57,7 +57,7 @@ code, .mono { font-family: var(--mono); font-size: .86em; }
 .step { display: grid; grid-template-columns: 3.4rem 1.4rem minmax(0, 1fr); gap: .4rem; padding: .6rem 0; border-top: 1px solid var(--line); scroll-margin-bottom: 2rem; }
 .step__time { color: var(--muted); text-align: right; line-height: 1.9; }
 .step__icon { text-align: center; color: var(--accent); }
-.step__body { display: grid; gap: .5rem; overflow-wrap: anywhere; }
+.step__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; overflow-wrap: anywhere; }
 .step__title { font-weight: 500; }
 .step--tool_call .step__title { font-family: var(--mono); font-size: .86rem; }
 .step--repair_requested .step__title, .step--escalated .step__title, .step--guardrail .step__title { color: var(--warn); }
@@ -69,6 +69,7 @@ code, .mono { font-family: var(--mono); font-size: .86em; }
 .written { margin: 0; padding: .45rem .7rem; border-left: 3px solid var(--warn); }
 details summary { color: var(--muted); font-size: .85rem; cursor: pointer; }
 pre { margin: .4rem 0 0; padding: .7rem; max-height: 320px; overflow: auto; border-radius: 8px; background: var(--surface); font: .78rem/1.5 var(--mono); }
+.page { max-height: none; white-space: pre-wrap; }
 .key { display: grid; gap: .5rem; }
 .key li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: .5rem; }
 

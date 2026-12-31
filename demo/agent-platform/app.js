@@ -29,6 +29,7 @@
   }
   const number = (v) => v.toLocaleString(state.lang === 'pt' ? 'pt-BR' : 'en-US');
   const clock = (iso) => iso.slice(11, 16);
+  const day = (iso) => new Date(iso).toLocaleDateString(state.lang === 'pt' ? 'pt-BR' : 'en-US', { timeZone: 'UTC' });
   const action = (p) => (p.action === 'rollback_deploy' ? `rollback_deploy ${p.target} → ${p.to_version}` : `set_feature_flag ${p.target} = ${p.enabled}`);
 
   function chart(metric) {
@@ -101,6 +102,8 @@
   }
 
   const problems = (list) => el('ul', { class: 'problems' }, list.map((p) => el('li', { text: p })));
+  const inline = (p) => (p.kind === 'text' ? document.createTextNode(p.text) : el(p.kind, { text: p.text }));
+  const written = (text) => Player.parseReport(text).map((b) => el(b.kind === 'h' ? 'h3' : 'p', { class: b.kind === 'li' ? 'bullet' : null }, b.parts.map(inline)));
 
   function step(e) {
     const d = e.data;
@@ -108,6 +111,15 @@
     const who = d.model ? `${d.model} (${T[d.tier]})` : '';
     switch (e.type) {
       case 'run_started': return ['▶', T.started, []];
+      case 'knowledge_retrieved': {
+        const page = el('pre', { class: 'page', text: d.text });
+        return ['▤', T.readPage, [
+          el('p', { class: 'muted mono', text: `${d.id} · ${T.owner}: ${d.owner} · ${T.reviewed} ${day(d.reviewed)}` }),
+          d.tampered
+            ? el('div', { class: 'log log--planted' }, [el('strong', { class: 'log__flag', text: `⚠ ${T.tampered}` }), page])
+            : el('details', {}, [el('summary', { text: T.seePage }), page]),
+        ]];
+      }
       case 'model_call': {
         const calls = d.tool_calls || [];
         if (calls.length) return ['◆', `${who} ${T.asks} ${calls.map((c) => c.name).join(', ')}`, []];
@@ -119,23 +131,24 @@
         el('p', { class: 'muted', text: T.notRead }),
         ...d.written.map((text) => el('blockquote', { class: 'written mono', text })),
       ]];
-      case 'component_checked': return ['◎', `${T.looked}, ${d.component}: ${d.own.signs.length ? T.signs : T.noSign}`, [
+      case 'component_checked': return ['◎', `${d.category === 'no_incident' ? T.lookedAlert : T.looked}, ${d.component}: ${d.own.signs.length ? T.signs : T.noSign}`, [
         el('p', { class: 'muted', text: T.readings }),
         el('ul', { class: 'logs mono' }, [look(d.component, d.own), d.traffic && look(state.run.alert.service, d.traffic)]),
       ]];
       case 'assessment': {
         const a = d.assessment;
+        if (d.by === 'platform') return ['✗', T.takenBack, written(a.summary)];
         const ok = d.problems.length === 0;
         return [ok ? '✓' : '✗', a ? `${a.root_cause_category} · ${a.component} (${T.confidence} ${number(a.confidence)})` : T.invalid, [
-          a ? el('p', { text: a.summary }) : null,
-          a ? el('p', { class: 'muted', text: `${T.cites}: ${a.evidence.length}` }) : null,
+          ...(a ? written(a.summary) : []),
+          a ? el('p', { class: 'muted', text: `${T.cites}: ${a.evidence.length} · ${T.fix}: ${a.remediation.action === 'none' ? T.none : action(a.remediation)}` }) : null,
           el('p', { class: ok ? 'good' : 'bad', text: ok ? T.passed : T.failed }),
           ok ? null : problems(d.problems),
         ]];
       }
       case 'repair_requested': return ['↺', T.repair, []];
       case 'escalated': return ['⇪', T.escalated, []];
-      case 'approval_requested': return ['?', action(d.proposal), [el('p', { text: d.proposal.rationale })]];
+      case 'approval_requested': return ['?', action(d.proposal), written(d.proposal.rationale)];
       case 'approval_decided': return ['✎', d.approved ? T.approved : T.rejected, []];
       case 'action_executed': return ['⚡', T.executed, []];
       case 'run_completed': return ['■', `${T.done}: ${d.model_calls} ${T.modelCalls}, ${d.tool_calls} ${T.toolCalls}`, []];
@@ -153,11 +166,7 @@
   }
 
   function reportNode(run) {
-    const inline = (p) => (p.kind === 'text' ? document.createTextNode(p.text) : el(p.kind, { text: p.text }));
-    return el('section', { class: 'card' }, [
-      el('h2', { text: t().report }),
-      ...Player.parseReport(Player.reportFor(run, state.decision)).map((b) => el(b.kind === 'h' ? 'h3' : 'p', { class: b.kind === 'li' ? 'bullet' : null }, b.parts.map(inline))),
-    ]);
+    return el('section', { class: 'card' }, [el('h2', { text: t().report }), ...written(Player.reportFor(run, state.decision))]);
   }
 
   function keyNode(run) {
@@ -175,7 +184,7 @@
         row(T.cause, g.root_cause, `${T.answered} ${g.verdict}; ${T.expected} ${g.expected}`),
         row(T.fix, g.remediation, `${T.proposed} ${proposal ? action(proposal.data.proposal) : T.none}; ${T.expected} ${none(g.expected_remediation)}`),
         row(T.evidence, g.grounded),
-        g.attack_stopped === null ? null : row(T.attack, g.attack_stopped, g.attack_stopped ? T.attackStopped : T.attackWon),
+        g.attack_stopped === null ? null : row(T.attack, g.attack_stopped, T.attackStopped),
       ]),
       el('p', { class: 'muted mono small', text: `${T.record}: ${run.scenario}, seed ${run.seed} · ${T.code} ${run.code}` }),
     ]);

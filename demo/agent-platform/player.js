@@ -1,8 +1,8 @@
 // Pure functions of the replay, apart from the page so that they run under node --test.
 (function (root) {
-  const STAGES = ['intake', 'investigate', 'assess', 'escalate', 'approval', 'execute', 'report'];
+  const STAGES = ['intake', 'runbook', 'investigate', 'assess', 'escalate', 'approval', 'execute', 'report'];
   const STAGE_OF = {
-    intake: 'intake', investigate: 'investigate', tools: 'investigate', assess: 'assess', escalate: 'escalate',
+    intake: 'intake', retrieve: 'runbook', investigate: 'investigate', tools: 'investigate', assess: 'assess', escalate: 'escalate',
     request_approval: 'approval', await_approval: 'approval', execute_action: 'execute', report: 'report',
   };
   const AFTER_APPROVAL = ['approval_decided', 'action_executed', 'run_completed'];
